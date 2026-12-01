@@ -17,45 +17,46 @@ export type TextFieldState =
 
 const props = withDefaults(
   defineProps<{
-    label?: string
+    state?: TextFieldState
+    /** Text in the field. */
+    value?: string
+    placeholder?: string
+    /** Suggestions shown when state is type-ahead. */
+    options?: string[]
     /** Shows the label above the field. */
     showLabel?: boolean
+    label?: string
     required?: boolean
     /** Shows the support line under the label. */
     support?: boolean
     /** Copy for the support line. Shown when support is on. */
     supportLabel?: string
-    modelValue?: string
-    placeholder?: string
-    state?: TextFieldState
-    /** Suggestions shown when state is type-ahead. */
-    options?: string[]
   }>(),
   {
-    label: 'Label display',
+    state: 'default',
+    value: '',
+    placeholder: '',
+    options: () => ['Value 1', 'Value 2'],
     showLabel: true,
+    label: 'Label display',
     required: true,
     support: false,
     supportLabel: 'Support text here',
-    modelValue: '',
-    placeholder: '',
-    state: 'default',
-    options: () => ['Value 1', 'Value 2'],
   },
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
+  'update:value': [value: string]
   search: [value: string]
   select: [value: string]
 }>()
 
 const inputId = useId()
 const listId = useId()
-const text = ref(props.modelValue)
+const text = ref(props.value)
 
 watch(
-  () => props.modelValue,
+  () => props.value,
   (value) => {
     if (value !== text.value) text.value = value
   },
@@ -74,12 +75,12 @@ const inputPlaceholder = computed(() => {
 function onInput(event: Event) {
   const next = (event.target as HTMLInputElement).value
   text.value = next
-  emit('update:modelValue', next)
+  emit('update:value', next)
 }
 
 function choose(option: string) {
   text.value = option
-  emit('update:modelValue', option)
+  emit('update:value', option)
   emit('select', option)
 }
 
