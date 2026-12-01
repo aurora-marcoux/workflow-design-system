@@ -12,7 +12,6 @@ const meta = preview.meta({
     size: 'large',
     icon: 'leading',
     state: 'active',
-    disabled: false,
     onClick: fn(),
   },
   argTypes: {
@@ -26,7 +25,6 @@ const meta = preview.meta({
       description:
         'Active is the resting button. Hover, focus, and disabled pin those designs so they can be reviewed without the pointer. A real hover or keyboard focus still applies while the state is Active.',
     },
-    disabled: { control: false },
   },
 })
 

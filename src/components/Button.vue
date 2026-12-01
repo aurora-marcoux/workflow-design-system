@@ -11,7 +11,6 @@ withDefaults(
     size?: ButtonSize
     icon?: ButtonIcon
     state?: ButtonState
-    disabled?: boolean
   }>(),
   {
     label: 'Button Label',
@@ -19,7 +18,6 @@ withDefaults(
     size: 'large',
     icon: 'leading',
     state: 'active',
-    disabled: false,
   },
 )
 </script>
@@ -29,8 +27,8 @@ withDefaults(
     class="wf-button"
     :data-variant="variant"
     :data-size="size"
-    :data-state="disabled || state === 'disabled' ? 'disabled' : state"
-    :disabled="disabled || state === 'disabled'"
+    :data-state="state"
+    :disabled="state === 'disabled'"
     type="button"
   >
     <svg
