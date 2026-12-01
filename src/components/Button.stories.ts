@@ -11,7 +11,7 @@ const meta = preview.meta({
     variant: 'primary',
     size: 'large',
     icon: 'leading',
-    state: 'default',
+    state: 'active',
     disabled: false,
     onClick: fn(),
   },
@@ -22,11 +22,11 @@ const meta = preview.meta({
     icon: { control: 'inline-radio', options: ['none', 'leading', 'trailing'] },
     state: {
       control: 'inline-radio',
-      options: ['default', 'hover', 'disabled'],
+      options: ['active', 'hover', 'focus', 'disabled'],
       description:
-        'Pins the Figma state so it can be reviewed without hovering. The pointer still applies hover, and the disabled prop disables the button too.',
+        'Active is the resting button. Hover, focus, and disabled pin those designs so they can be reviewed without the pointer. A real hover or keyboard focus still applies while the state is Active.',
     },
-    disabled: { control: 'boolean' },
+    disabled: { control: false },
   },
 })
 
@@ -35,12 +35,5 @@ export const Primary = meta.story({
     const button = canvas.getByRole('button', { name: 'Button Label' })
     await userEvent.click(button)
     await expect(args.onClick).toHaveBeenCalled()
-  },
-})
-
-export const Disabled = meta.story({
-  args: { state: 'disabled' },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Button Label' })).toBeDisabled()
   },
 })

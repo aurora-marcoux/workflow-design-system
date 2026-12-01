@@ -2,7 +2,7 @@
 export type ButtonVariant = 'primary' | 'secondary'
 export type ButtonSize = 'small' | 'medium' | 'large'
 export type ButtonIcon = 'none' | 'leading' | 'trailing'
-export type ButtonState = 'default' | 'hover' | 'disabled'
+export type ButtonState = 'active' | 'hover' | 'focus' | 'disabled'
 
 withDefaults(
   defineProps<{
@@ -18,7 +18,7 @@ withDefaults(
     variant: 'primary',
     size: 'large',
     icon: 'leading',
-    state: 'default',
+    state: 'active',
     disabled: false,
   },
 )
@@ -75,7 +75,8 @@ withDefaults(
   padding: 0 var(--space-16);
 }
 
-.wf-button:focus-visible {
+.wf-button:focus-visible,
+.wf-button[data-state='focus'] {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
@@ -113,7 +114,7 @@ withDefaults(
 }
 
 .wf-button[data-variant='primary'][data-state='hover'],
-.wf-button[data-variant='primary']:hover:not(:disabled) {
+.wf-button[data-variant='primary'][data-state='active']:hover:not(:disabled) {
   background: var(--color-primary-600);
   border-color: var(--color-primary-600);
 }
@@ -132,7 +133,7 @@ withDefaults(
 }
 
 .wf-button[data-variant='secondary'][data-state='hover'],
-.wf-button[data-variant='secondary']:hover:not(:disabled) {
+.wf-button[data-variant='secondary'][data-state='active']:hover:not(:disabled) {
   background: var(--color-primary-100);
   border-color: var(--color-primary-700);
   color: var(--color-primary-500);

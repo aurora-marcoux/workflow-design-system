@@ -21,7 +21,7 @@ const icon = instance.getEnum('icon', {
   'trailing-icon': 'trailing',
 })
 const state = instance.getEnum('state', {
-  default: 'default',
+  default: 'active',
   hover: 'hover',
   disabled: 'disabled',
 })
