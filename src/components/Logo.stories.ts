@@ -28,7 +28,7 @@ const meta = preview.meta({
         'old-republic',
       ],
       description:
-        'Current follows the Brand toolbar. Pick a brand to pin that logo. Daikin uses the 3E mark.',
+        'Current follows the Brand toolbar. Pick a brand to pin that logo.',
     },
   },
   parameters: {
@@ -36,7 +36,7 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'Shows one logo. Current follows the Brand toolbar. Pick a brand to pin that logo. Daikin uses the 3E mark.',
+          'Shows one logo. Current follows the Brand toolbar. Pick a brand to pin that logo.',
       },
     },
   },

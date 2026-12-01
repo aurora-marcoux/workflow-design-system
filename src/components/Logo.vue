@@ -6,7 +6,7 @@ import { logos, type LogoBrand } from './logos'
 
 const props = withDefaults(
   defineProps<{
-    /** Which logo to show. Current follows the active brand. Daikin uses the 3E mark. */
+    /** Which logo to show. Current follows the active brand. */
     brand?: LogoBrand | 'current'
   }>(),
   { brand: 'current' },
