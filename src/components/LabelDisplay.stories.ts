@@ -16,16 +16,15 @@ const meta = preview.meta({
     label: { control: 'text' },
     required: {
       control: 'boolean',
-      description: 'Draws the asterisk in error/900. The Figma property is Required?.',
+      description: 'Draws the required asterisk.',
     },
     support: {
       control: 'boolean',
-      description: 'Shows the support line under the label. The Figma property is support-text.',
+      description: 'Shows the support line under the label.',
     },
     supportLabel: {
-      name: 'Support label',
       control: 'text',
-      description: 'Copy for the support line, in text/body-secondary.',
+      description: 'Copy for the support line. Shown when support is on.',
       if: { arg: 'support', truthy: true },
     },
     forId: { control: false, table: { disable: true } },

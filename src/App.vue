@@ -15,7 +15,7 @@ const query = ref('')
       <p class="wf-body-sm wf-body-secondary">Workflow Design System</p>
       <h1 class="wf-h3">Twelve brand modes, one component set.</h1>
       <p class="wf-body-lg wf-body-secondary">
-        The brand menu switches the same Figma variable modes Storybook exposes in its toolbar.
+        The brand menu switches the same modes the Storybook toolbar uses.
         Open Storybook for the full catalog.
       </p>
       <label class="app__brand">

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    /** Visible label. Matches the Figma text style body/md/bold. */
+    /** Text of the label. */
     label?: string
-    /** Draws the asterisk in error/900. The Figma property is Required?. */
+    /** Draws the required asterisk. */
     required?: boolean
-    /** Shows the support line. The Figma property is support-text. */
+    /** Shows the support line under the label. */
     support?: boolean
     /** Copy for the support line. Shown when support is on. */
     supportLabel?: string

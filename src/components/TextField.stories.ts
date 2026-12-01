@@ -36,7 +36,7 @@ const meta = preview.meta({
     label: { control: 'text' },
     showLabel: {
       control: 'boolean',
-      description: 'The display text field label property. Off matches the bare text field.',
+      description: 'Shows the label above the field.',
     },
     required: { control: 'boolean' },
     support: {
@@ -44,18 +44,17 @@ const meta = preview.meta({
       description: 'Shows the support line under the label.',
     },
     supportLabel: {
-      name: 'Support label',
       control: 'text',
-      description: 'Copy for the support line. Used when Support is on.',
+      description: 'Copy for the support line. Shown when support is on.',
       if: { arg: 'support', truthy: true },
     },
-    modelValue: { control: 'text', name: 'Value' },
+    modelValue: { control: 'text' },
     placeholder: { control: 'text' },
     state: {
       control: 'select',
       options: [...states],
       description:
-        'Pins a Figma text field state. Default and filled still take a real focus ring. Success is Type Ahead - Clear. Invalid is Type Ahead - Error. Search covers the empty and filled search fields; the placeholder and value decide which.',
+        'Selects the field state. default and filled still show a focus ring when the field is actually focused. success is the confirmed field. invalid shows the clear icon. search is the field with the search button.',
     },
     options: { control: 'object' },
   },

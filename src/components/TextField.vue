@@ -18,7 +18,7 @@ export type TextFieldState =
 const props = withDefaults(
   defineProps<{
     label?: string
-    /** Hide the label when the field is used on its own, as in the search variants. */
+    /** Shows the label above the field. */
     showLabel?: boolean
     required?: boolean
     /** Shows the support line under the label. */
@@ -28,7 +28,7 @@ const props = withDefaults(
     modelValue?: string
     placeholder?: string
     state?: TextFieldState
-    /** Suggestions shown under the field in the type-ahead state. */
+    /** Suggestions shown when state is type-ahead. */
     options?: string[]
   }>(),
   {

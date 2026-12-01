@@ -51,7 +51,7 @@ export const Scales = meta.story({
       <div style="display:grid; gap:32px; padding:24px;">
         <section>
           <h2 class="wf-h5">Semantic color</h2>
-          <p class="wf-body-md wf-body-secondary">These swatches read the alias and mapped tokens. Change Brand in the toolbar to switch the Figma mode.</p>
+          <p class="wf-body-md wf-body-secondary">These swatches read the alias and mapped tokens. Change Brand in the toolbar to switch the mode.</p>
         </section>
         <section v-for="group in groups" :key="group.title">
           <h3 class="wf-h6">{{ group.title }}</h3>

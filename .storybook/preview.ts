@@ -14,7 +14,7 @@ export default definePreview({
   addons: [addonDocs(), addonA11y()],
   globalTypes: {
     brand: {
-      description: 'Figma alias and mapped variable mode',
+      description: 'Brand mode',
       toolbar: {
         icon: 'paintbrush',
         dynamicTitle: true,
