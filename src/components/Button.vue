@@ -75,12 +75,6 @@ withDefaults(
   padding: 0 var(--space-16);
 }
 
-.wf-button:focus-visible,
-.wf-button[data-state='focus'] {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
-}
-
 .wf-button:disabled {
   cursor: not-allowed;
 }
@@ -144,6 +138,13 @@ withDefaults(
   background: var(--color-neutral-300);
   border-color: var(--color-text-disabled);
   color: var(--color-text-disabled);
+}
+
+.wf-button:focus-visible:not(:disabled),
+.wf-button[data-state='focus'] {
+  border-width: 4px;
+  border-color: var(--color-info-500);
+  outline: none;
 }
 
 .wf-button__icon {
