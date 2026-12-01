@@ -45,13 +45,14 @@ export default definePreview({
         )
         return () => {
           const storyComponent = resolveComponent('story')
+          const background =
+            context.parameters.pageBackground === false ? 'transparent' : 'var(--color-surface-page)'
           return h(
             'div',
             {
               class: 'wf-canvas',
               'data-brand': brand.value,
-              style:
-                'background:var(--color-surface-page); color:var(--color-text-body-primary); padding:24px;',
+              style: `background:${background}; color:var(--color-text-body-primary); padding:24px;`,
             },
             [h(storyComponent)],
           )

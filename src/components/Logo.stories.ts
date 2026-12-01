@@ -32,6 +32,7 @@ const meta = preview.meta({
     },
   },
   parameters: {
+    pageBackground: false,
     docs: {
       description: {
         component:
