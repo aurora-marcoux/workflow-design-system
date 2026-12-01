@@ -11,6 +11,7 @@ const meta = preview.meta({
     variant: 'primary',
     size: 'large',
     icon: 'leading',
+    iconName: 'information-outline',
     state: 'active',
     onClick: fn(),
   },
@@ -19,6 +20,11 @@ const meta = preview.meta({
     variant: { control: 'inline-radio', options: ['primary', 'secondary'] },
     size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
     icon: { control: 'inline-radio', options: ['none', 'leading', 'trailing'] },
+    iconName: {
+      control: 'text',
+      description:
+        'Any Material Design Icons name, without the mdi- prefix. For example information-outline, check, or arrow-right. The full list is at https://pictogrammers.com/library/mdi/',
+    },
     state: {
       control: 'inline-radio',
       options: ['active', 'hover', 'focus', 'disabled'],

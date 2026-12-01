@@ -1,15 +1,24 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import '@mdi/font/css/materialdesignicons.css'
+
 export type ButtonVariant = 'primary' | 'secondary'
 export type ButtonSize = 'small' | 'medium' | 'large'
 export type ButtonIcon = 'none' | 'leading' | 'trailing'
 export type ButtonState = 'active' | 'hover' | 'focus' | 'disabled'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     label?: string
     variant?: ButtonVariant
     size?: ButtonSize
+    /** Where the icon sits. None hides it. */
     icon?: ButtonIcon
+    /**
+     * Material Design Icons name, without the mdi- prefix.
+     * Any name from https://pictogrammers.com/library/mdi/ works.
+     */
+    iconName?: string
     state?: ButtonState
   }>(),
   {
@@ -17,9 +26,19 @@ withDefaults(
     variant: 'primary',
     size: 'large',
     icon: 'leading',
+    iconName: 'information-outline',
     state: 'active',
   },
 )
+
+const iconClass = computed(() => {
+  const name = props.iconName
+    .trim()
+    .toLowerCase()
+    .replace(/^mdi-/, '')
+    .replace(/[^a-z0-9-]/g, '')
+  return name ? `mdi mdi-${name}` : ''
+})
 </script>
 
 <template>
@@ -31,27 +50,19 @@ withDefaults(
     :disabled="state === 'disabled'"
     type="button"
   >
-    <svg
-      v-if="icon === 'leading'"
+    <span
+      v-if="icon === 'leading' && iconClass"
       class="wf-button__icon"
-      viewBox="0 0 24 24"
+      :class="iconClass"
       aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
-      <circle cx="12" cy="8.25" r="1.05" fill="currentColor" />
-      <path d="M12 11.2v5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-    </svg>
+    />
     <span class="wf-button__label"><slot>{{ label }}</slot></span>
-    <svg
-      v-if="icon === 'trailing'"
+    <span
+      v-if="icon === 'trailing' && iconClass"
       class="wf-button__icon"
-      viewBox="0 0 24 24"
+      :class="iconClass"
       aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
-      <circle cx="12" cy="8.25" r="1.05" fill="currentColor" />
-      <path d="M12 11.2v5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-    </svg>
+    />
   </button>
 </template>
 
@@ -83,6 +94,7 @@ withDefaults(
   line-height: var(--line-height-button-lg);
 }
 .wf-button[data-size='large'] .wf-button__icon {
+  font-size: 28px;
   height: 28px;
   width: 28px;
 }
@@ -92,6 +104,7 @@ withDefaults(
   line-height: var(--line-height-button-md);
 }
 .wf-button[data-size='medium'] .wf-button__icon {
+  font-size: 24px;
   height: 24px;
   width: 24px;
 }
@@ -101,6 +114,7 @@ withDefaults(
   line-height: var(--line-height-button-sm);
 }
 .wf-button[data-size='small'] .wf-button__icon {
+  font-size: 16px;
   height: 16px;
   width: 16px;
 }
@@ -146,6 +160,10 @@ withDefaults(
 }
 
 .wf-button__icon {
+  align-items: center;
+  display: inline-flex;
   flex: none;
+  justify-content: center;
+  line-height: 1;
 }
 </style>
