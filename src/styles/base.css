@@ -1,0 +1,81 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/400-italic.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-surface-page);
+  color: var(--color-text-body-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-body);
+  line-height: var(--line-height-body-md);
+}
+
+.wf-h1,
+.wf-h2,
+.wf-h3,
+.wf-h4,
+.wf-h5,
+.wf-h6 {
+  color: var(--color-text-headings);
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+}
+
+.wf-h1 {
+  font-size: var(--font-size-heading-h1);
+  line-height: var(--line-height-heading-h1);
+}
+.wf-h2 {
+  font-size: var(--font-size-heading-h2);
+  line-height: var(--line-height-heading-h2);
+}
+.wf-h3 {
+  font-size: var(--font-size-heading-h3);
+  line-height: var(--line-height-heading-h3);
+}
+.wf-h4 {
+  font-size: var(--font-size-heading-h4);
+  line-height: var(--line-height-heading-h4);
+}
+.wf-h5 {
+  font-size: var(--font-size-heading-h5);
+  line-height: var(--line-height-heading-h5);
+}
+.wf-h6 {
+  font-size: var(--font-size-heading-h6);
+  line-height: var(--line-height-heading-h6);
+}
+
+.wf-body-lg {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+.wf-body-md {
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+.wf-body-sm {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+.wf-body-secondary {
+  color: var(--color-text-body-secondary);
+}
+.wf-bold {
+  font-weight: var(--font-weight-bold);
+}
+.wf-italic {
+  font-style: italic;
+}

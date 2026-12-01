@@ -1,0 +1,6 @@
+{
+  "codeConnect": {
+    "parser": "vue",
+    "include": ["src/**/*.figma.ts"]
+  }
+}
