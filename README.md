@@ -26,9 +26,11 @@ Storybook serves the catalog. `npm run dev` serves a small page with the same br
 - Primitive, alias, and mapped color tokens for every brand
 - Type ramp, spacing, radius, and shadows
 - Button, with the Figma size, variant, icon, and state axes
+- Label display, with the required asterisk and optional support text
+- Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, and search states
 
-The Figma file also has form controls, overlays, and navigation that are not components here yet.
+The Figma file also has overlays and navigation that are not components here yet.
 
 ## Figma
 
-Code Connect template: `src/components/Button.figma.ts`, pointed at the Button component set. Publishing that mapping needs the component published to a team library and a plan that includes Code Connect.
+Code Connect templates live next to the components: `Button.figma.ts`, `LabelDisplay.figma.ts`, and `TextField.figma.ts`. Publishing a mapping needs the component published to a team library and a plan that includes Code Connect.

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import Button from './components/Button.vue'
+import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
 const brand = ref<BrandId>(defaultBrand)
+const project = ref('')
+const query = ref('')
 </script>
 
 <template>
@@ -27,6 +30,10 @@ const brand = ref<BrandId>(defaultBrand)
       <Button variant="secondary" icon="none">Cancel</Button>
       <Button size="small" icon="trailing" state="hover">Hover</Button>
       <Button state="disabled">Unavailable</Button>
+    </section>
+    <section class="app__fields">
+      <TextField v-model="project" label="Project name" support="Shown on the work order." />
+      <TextField v-model="query" label="Search" :show-label="false" state="search" />
     </section>
   </div>
 </template>
@@ -61,6 +68,11 @@ const brand = ref<BrandId>(defaultBrand)
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-12);
+  margin-top: var(--space-32);
+}
+.app__fields {
+  display: grid;
+  gap: var(--space-24);
   margin-top: var(--space-32);
 }
 </style>
