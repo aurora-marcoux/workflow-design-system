@@ -21,7 +21,10 @@ const props = withDefaults(
     /** Hide the label when the field is used on its own, as in the search variants. */
     showLabel?: boolean
     required?: boolean
-    support?: string
+    /** Shows the support line under the label. */
+    support?: boolean
+    /** Copy for the support line. Shown when support is on. */
+    supportLabel?: string
     modelValue?: string
     placeholder?: string
     state?: TextFieldState
@@ -32,7 +35,8 @@ const props = withDefaults(
     label: 'Label display',
     showLabel: true,
     required: true,
-    support: '',
+    support: false,
+    supportLabel: 'Subtext to',
     modelValue: '',
     placeholder: '',
     state: 'default',
@@ -99,6 +103,7 @@ function onKeydown(event: KeyboardEvent) {
       :label="label"
       :required="required"
       :support="support"
+      :support-label="supportLabel"
     />
     <div class="wf-field__box">
       <div class="wf-field__control" :data-state="state">

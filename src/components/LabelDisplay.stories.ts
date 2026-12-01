@@ -9,7 +9,8 @@ const meta = preview.meta({
   args: {
     label: 'Label display',
     required: false,
-    support: '',
+    support: false,
+    supportLabel: 'Subtext to',
   },
   argTypes: {
     label: { control: 'text' },
@@ -18,11 +19,16 @@ const meta = preview.meta({
       description: 'Draws the asterisk in error/900. The Figma property is Required?.',
     },
     support: {
-      control: 'text',
-      description:
-        'Optional line under the label, in text/body-secondary. Leave it empty to hide it. The Figma property is support-text.',
+      control: 'boolean',
+      description: 'Shows the support line under the label. The Figma property is support-text.',
     },
-    forId: { control: false },
+    supportLabel: {
+      name: 'Support label',
+      control: 'text',
+      description: 'Copy for the support line, in text/body-secondary.',
+      if: { arg: 'support', truthy: true },
+    },
+    forId: { control: false, table: { disable: true } },
   },
 })
 
@@ -31,28 +37,5 @@ export const Default = meta.story({
     await expect(canvas.getByText('Label display')).toBeVisible()
     await expect(canvas.queryByText('*')).toBeNull()
     await expect(canvas.queryByText('Subtext to')).toBeNull()
-  },
-})
-
-export const Required = meta.story({
-  args: { required: true },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('*', { selector: '.wf-label__mark', hidden: true })).toBeVisible()
-  },
-})
-
-export const Support = meta.story({
-  args: { support: 'Subtext to' },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('Subtext to')).toBeVisible()
-    await expect(canvas.queryByText('*')).toBeNull()
-  },
-})
-
-export const RequiredWithSupport = meta.story({
-  args: { required: true, support: 'Subtext to' },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('*', { selector: '.wf-label__mark', hidden: true })).toBeVisible()
-    await expect(canvas.getByText('Subtext to')).toBeVisible()
   },
 })

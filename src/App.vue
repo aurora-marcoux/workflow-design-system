@@ -32,7 +32,12 @@ const query = ref('')
       <Button state="disabled">Unavailable</Button>
     </section>
     <section class="app__fields">
-      <TextField v-model="project" label="Project name" support="Shown on the work order." />
+      <TextField
+        v-model="project"
+        label="Project name"
+        support
+        support-label="Shown on the work order."
+      />
       <TextField v-model="query" label="Search" :show-label="false" state="search" />
     </section>
   </div>

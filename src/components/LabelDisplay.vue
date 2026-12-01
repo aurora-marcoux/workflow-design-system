@@ -5,15 +5,18 @@ withDefaults(
     label?: string
     /** Draws the asterisk in error/900. The Figma property is Required?. */
     required?: boolean
-    /** Optional line under the label, in text/body-secondary. Empty hides it. */
-    support?: string
+    /** Shows the support line. The Figma property is support-text. */
+    support?: boolean
+    /** Copy for the support line. Shown when support is on. */
+    supportLabel?: string
     /** Id of the control this label points at. */
     forId?: string
   }>(),
   {
     label: 'Label display',
     required: false,
-    support: '',
+    support: false,
+    supportLabel: 'Subtext to',
     forId: undefined,
   },
 )
@@ -25,7 +28,7 @@ withDefaults(
       <span class="wf-label__text">{{ label }}</span>
       <span v-if="required" class="wf-label__mark" aria-hidden="true">*</span>
     </span>
-    <span v-if="support" class="wf-label__support">{{ support }}</span>
+    <span v-if="support && supportLabel" class="wf-label__support">{{ supportLabel }}</span>
   </label>
 </template>
 
