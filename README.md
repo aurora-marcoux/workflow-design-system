@@ -28,9 +28,10 @@ Storybook serves the catalog. `npm run dev` serves a small page with the same br
 - Button, with size, variant, icon, and state
 - Label display, with the required asterisk and optional support text
 - Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, and search states
+- Logo, which follows the active brand. Acme, AM Conservation, Cinch, Daikin, Fidelity, Landrys, and Old Republic have artwork. 3E is available by setting `brand` to `3e`.
 
 Overlays and navigation are not components here yet.
 
 ## Code Connect
 
-Templates live next to the components: `Button.figma.ts`, `LabelDisplay.figma.ts`, and `TextField.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.
+Templates live next to the components: `Button.figma.ts`, `LabelDisplay.figma.ts`, `TextField.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.

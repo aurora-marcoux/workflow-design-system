@@ -1,8 +1,9 @@
 import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/vue3-vite'
-import { computed, h, resolveComponent, watch } from 'vue'
+import { computed, h, provide, resolveComponent, watch } from 'vue'
 
+import { activeBrandKey } from '../src/brand'
 import { brands, defaultBrand } from '../src/modes'
 import '../src/styles/tokens.css'
 import '../src/styles/base.css'
@@ -32,6 +33,7 @@ export default definePreview({
         // mutates this reactive globals object. Reading it here lets the canvas
         // attribute update; a stale data-brand would hide the new tokens.
         const brand = computed(() => context.globals.brand || defaultBrand)
+        provide(activeBrandKey, brand)
         watch(
           brand,
           (value) => {

@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { provide, ref } from 'vue'
+import { activeBrandKey } from './brand'
 import Button from './components/Button.vue'
+import Logo from './components/Logo.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
 const brand = ref<BrandId>(defaultBrand)
+provide(activeBrandKey, brand)
 const project = ref('')
 const query = ref('')
 </script>
@@ -12,6 +15,7 @@ const query = ref('')
 <template>
   <div class="app" :data-brand="brand">
     <header class="app__header">
+      <Logo />
       <p class="wf-body-sm wf-body-secondary">Workflow Design System</p>
       <h1 class="wf-h3">Twelve brand modes, one component set.</h1>
       <p class="wf-body-lg wf-body-secondary">
