@@ -14,8 +14,8 @@ const state = instance.getEnum('state', {
   focused: 'focused',
   error: 'error',
   disabled: 'disabled',
-  disabledfilled: 'disabled-filled',
-  filled: 'filled',
+  disabledfilled: 'disabled',
+  filled: 'default',
   'type-ahead': 'type-ahead',
 })
 

@@ -6,10 +6,8 @@ import LabelDisplay from './LabelDisplay.vue'
 export type TextFieldState =
   | 'default'
   | 'focused'
-  | 'filled'
   | 'error'
   | 'disabled'
-  | 'disabled-filled'
   | 'type-ahead'
   | 'success'
   | 'invalid'
@@ -62,9 +60,7 @@ watch(
   },
 )
 
-const disabled = computed(
-  () => props.state === 'disabled' || props.state === 'disabled-filled',
-)
+const disabled = computed(() => props.state === 'disabled')
 const invalid = computed(() => props.state === 'error' || props.state === 'invalid')
 const inputPlaceholder = computed(() => {
   if (props.placeholder) return props.placeholder
@@ -193,8 +189,7 @@ function onKeydown(event: KeyboardEvent) {
 
 .wf-field__control[data-state='focused'],
 .wf-field__control[data-state='type-ahead'],
-.wf-field__control[data-state='default']:focus-within,
-.wf-field__control[data-state='filled']:focus-within {
+.wf-field__control[data-state='default']:focus-within {
   border-color: var(--color-border-focus);
   border-width: 2px;
 }
@@ -210,8 +205,7 @@ function onKeydown(event: KeyboardEvent) {
   border-width: 2px;
 }
 
-.wf-field__control[data-state='disabled'],
-.wf-field__control[data-state='disabled-filled'] {
+.wf-field__control[data-state='disabled'] {
   background: var(--color-surface-disabled);
 }
 
@@ -241,14 +235,12 @@ function onKeydown(event: KeyboardEvent) {
   opacity: 1;
 }
 
-.wf-field__control[data-state='disabled'] .wf-field__input,
-.wf-field__control[data-state='disabled-filled'] .wf-field__input {
+.wf-field__control[data-state='disabled'] .wf-field__input {
   color: var(--color-text-disabled);
   -webkit-text-fill-color: var(--color-text-disabled);
 }
 
-.wf-field__control[data-state='disabled'],
-.wf-field__control[data-state='disabled-filled'] {
+.wf-field__control[data-state='disabled'] {
   cursor: not-allowed;
 }
 

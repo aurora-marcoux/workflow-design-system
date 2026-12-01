@@ -6,10 +6,8 @@ import TextField from './TextField.vue'
 const states = [
   'default',
   'focused',
-  'filled',
   'error',
   'disabled',
-  'disabled-filled',
   'type-ahead',
   'success',
   'invalid',
@@ -42,7 +40,7 @@ const meta = preview.meta({
       control: 'select',
       options: [...states],
       description:
-        'Selects the field state. default and filled still show a focus ring when the field is actually focused. success is the confirmed field. invalid shows the clear icon. search is the field with the search button.',
+        'Selects the field state. A value in the field is the filled look, including when state is disabled. default still shows a focus ring when the field is actually focused. success is the confirmed field. invalid shows the clear icon. search is the field with the search button.',
     },
     value: { control: 'text' },
     placeholder: { control: 'text' },

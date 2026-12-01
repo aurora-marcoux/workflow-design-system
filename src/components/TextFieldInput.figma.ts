@@ -8,10 +8,10 @@ const instance = figma.selectedInstance
 const state = instance.getEnum('state', {
   default: 'default',
   focused: 'focused',
-  filled: 'filled',
+  filled: 'default',
   error: 'error',
   disabled: 'disabled',
-  disabledfilled: 'disabled-filled',
+  disabledfilled: 'disabled',
   'Type Ahead': 'type-ahead',
   'Type Ahead - Clear': 'success',
   'Type Ahead - Error': 'invalid',
