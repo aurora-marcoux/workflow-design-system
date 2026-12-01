@@ -1,9 +1,12 @@
 import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { defineMain } from '@storybook/vue3-vite/node'
 
 const require = createRequire(import.meta.url)
 const vueBundler = require.resolve('vue/dist/vue.esm-bundler.js')
+const configDir = dirname(fileURLToPath(import.meta.url))
 
 export default defineMain({
   stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
@@ -12,6 +15,7 @@ export default defineMain({
     '@storybook/addon-vitest',
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
+    join(configDir, 'alphabetical-sort.js'),
   ],
   framework: '@storybook/vue3-vite',
   async viteFinal(config) {
