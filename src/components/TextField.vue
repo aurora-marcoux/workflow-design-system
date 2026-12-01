@@ -36,7 +36,7 @@ const props = withDefaults(
     showLabel: true,
     required: true,
     support: false,
-    supportLabel: 'Subtext to',
+    supportLabel: 'Support text here',
     modelValue: '',
     placeholder: '',
     state: 'default',

@@ -79,3 +79,13 @@ body {
 .wf-italic {
   font-style: italic;
 }
+
+.wf-token {
+  color: var(--color-text-body-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 16px;
+  margin-top: 4px;
+  white-space: nowrap;
+}

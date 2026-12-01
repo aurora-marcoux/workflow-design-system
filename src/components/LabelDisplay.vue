@@ -16,7 +16,7 @@ withDefaults(
     label: 'Label display',
     required: false,
     support: false,
-    supportLabel: 'Subtext to',
+    supportLabel: 'Support text here',
     forId: undefined,
   },
 )

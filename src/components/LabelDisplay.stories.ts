@@ -10,7 +10,7 @@ const meta = preview.meta({
     label: 'Label display',
     required: false,
     support: false,
-    supportLabel: 'Subtext to',
+    supportLabel: 'Support text here',
   },
   argTypes: {
     label: { control: 'text' },
@@ -35,6 +35,6 @@ export const Default = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Label display')).toBeVisible()
     await expect(canvas.queryByText('*')).toBeNull()
-    await expect(canvas.queryByText('Subtext to')).toBeNull()
+    await expect(canvas.queryByText('Support text here')).toBeNull()
   },
 })

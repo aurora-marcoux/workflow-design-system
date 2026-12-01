@@ -15,7 +15,7 @@ export default {
       label="${label}"
       :required="${required}"
       :support="${support}"
-      support-label="Subtext to"
+      support-label="Support text here"
     />
   `,
   imports: ['import LabelDisplay from "./LabelDisplay.vue"'],
