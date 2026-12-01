@@ -66,8 +66,14 @@ watch(
   },
 )
 
-const disabled = computed(() => props.state === 'disabled')
-const invalid = computed(() => props.state === 'error')
+const appearance = computed<TextFieldState>(() => {
+  if (props.variant === 'search' && (props.state === 'error' || props.state === 'success')) {
+    return 'default'
+  }
+  return props.state
+})
+const disabled = computed(() => appearance.value === 'disabled')
+const invalid = computed(() => appearance.value === 'error')
 const suggesting = computed(
   () =>
     props.variant === 'typeAhead' &&
@@ -138,7 +144,7 @@ function onKeydown(event: KeyboardEvent) {
       :support-label="supportLabel"
     />
     <div class="wf-field__box">
-      <div class="wf-field__control" :data-variant="variant" :data-state="state">
+      <div class="wf-field__control" :data-variant="variant" :data-state="appearance">
         <input
           :id="inputId"
           class="wf-field__input"
@@ -162,7 +168,7 @@ function onKeydown(event: KeyboardEvent) {
           <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
         </span>
         <span
-          v-else-if="state === 'success'"
+          v-else-if="appearance === 'success'"
           class="wf-field__status mdi mdi-check"
           data-kind="success"
           aria-hidden="true"

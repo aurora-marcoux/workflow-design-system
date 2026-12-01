@@ -38,7 +38,7 @@ const meta = preview.meta({
       control: 'select',
       options: [...states],
       description:
-        'Chrome for the field. A value in the field is the filled look. default still shows a focus ring when the field is actually focused. success is the confirmed field.',
+        'Chrome for the field. A value in the field is the filled look. default still shows a focus ring when the field is actually focused. success is the confirmed field. Search uses default, focused, and disabled.',
     },
     value: { control: 'text' },
     placeholder: { control: 'text' },
@@ -104,6 +104,12 @@ export const Search = meta.story({
     label: 'Search',
     required: false,
     placeholder: 'Search...',
+  },
+  argTypes: {
+    state: {
+      options: ['default', 'focused', 'disabled'],
+      description: 'Search uses default, focused, and disabled.',
+    },
   },
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('textbox', { name: 'Search' })
