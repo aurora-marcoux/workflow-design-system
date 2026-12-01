@@ -94,6 +94,9 @@ export const TypeAhead = meta.story({
     await expect(args.onSelect).toHaveBeenCalled()
     await expect(canvas.queryByRole('listbox')).toBeNull()
     await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull()
+    await userEvent.clear(field)
+    field.blur()
+    await expect(field).toHaveValue('')
   },
 })
 
