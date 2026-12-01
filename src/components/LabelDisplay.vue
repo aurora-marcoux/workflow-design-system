@@ -11,6 +11,8 @@ withDefaults(
     supportLabel?: string
     /** Id of the control this label points at. */
     forId?: string
+    /** Id of the label element, when another control needs to name itself from it. */
+    id?: string
   }>(),
   {
     label: 'Label display',
@@ -18,12 +20,13 @@ withDefaults(
     support: false,
     supportLabel: 'Support text here',
     forId: undefined,
+    id: undefined,
   },
 )
 </script>
 
 <template>
-  <label class="wf-label" :for="forId">
+  <label :id="id" class="wf-label" :for="forId">
     <span class="wf-label__line">
       <span class="wf-label__text">{{ label }}</span>
       <span v-if="required" class="wf-label__mark" aria-hidden="true">*</span>

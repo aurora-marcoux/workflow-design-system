@@ -2,6 +2,7 @@
 import { provide, ref } from 'vue'
 import { activeBrandKey } from './brand'
 import Button from './components/Button.vue'
+import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
@@ -10,6 +11,7 @@ const brand = ref<BrandId>(defaultBrand)
 provide(activeBrandKey, brand)
 const project = ref('')
 const query = ref('')
+const trade = ref('')
 </script>
 
 <template>
@@ -43,6 +45,13 @@ const query = ref('')
         support-label="Shown on the work order."
       />
       <TextField v-model:value="query" label="Search" :show-label="false" variant="search" />
+      <Dropdown
+        v-model:value="trade"
+        label="Trade"
+        support
+        support-label="Shown on the work order."
+        :options="['HVAC', 'Plumbing', 'Electrical']"
+      />
     </section>
   </div>
 </template>
