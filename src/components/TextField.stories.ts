@@ -81,6 +81,40 @@ export const Default = meta.story({
   },
 })
 
+export const ErrorState = meta.story({
+  name: 'Error',
+  args: { state: 'error' },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label display' })
+    await expect(field).toHaveAttribute('aria-invalid', 'true')
+    await expect(field.closest('[data-state]')).toHaveAttribute('data-state', 'error')
+  },
+})
+
+export const Success = meta.story({
+  args: { state: 'success', value: 'Entered Value' },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label display' })
+    await expect(field).toHaveValue('Entered Value')
+    await expect(field.closest('[data-state]')).toHaveAttribute('data-state', 'success')
+  },
+})
+
+export const TypeAhead = meta.story({
+  args: { state: 'type-ahead', value: 'Ente...' },
+  play: async ({ args, canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Label display' })
+    await expect(field).toHaveValue('Ente...')
+    await expect(canvas.getByRole('option', { name: 'Value 1' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('option', { name: 'Value 1' }))
+    await expect(field).toHaveValue('Value 1')
+    await expect(args.onSelect).toHaveBeenCalled()
+    await userEvent.clear(field)
+    await userEvent.type(field, 'Ente...')
+    field.blur()
+  },
+})
+
 export const Search = meta.story({
   args: {
     state: 'search',
