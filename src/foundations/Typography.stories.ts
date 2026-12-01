@@ -1,7 +1,6 @@
 import preview from '../../.storybook/preview'
 
 const meta = preview.meta({
-  tags: ['autodocs'],
   parameters: { layout: 'padded' },
 })
 
