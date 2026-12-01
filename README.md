@@ -28,7 +28,7 @@ Storybook serves the catalog. `npm run dev` serves a small page with the same br
 - Button, with size, variant, icon, and state
 - Label display, with the required asterisk and optional support text
 - Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, and search states
-- Logo, which follows the active brand. Every brand mode has artwork. 3E is available by setting `brand` to `3e`.
+- Logo, which follows the active brand. Every brand mode has artwork. Daikin uses the 3E mark.
 
 Overlays and navigation are not components here yet.
 

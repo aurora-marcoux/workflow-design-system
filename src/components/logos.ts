@@ -4,14 +4,6 @@ import astros from '../assets/logos/astros.png'
 import cinch from '../assets/logos/cinch.svg'
 import costco from '../assets/logos/costco.svg'
 import crane from '../assets/logos/crane.png'
-import daikinMark from '../assets/logos/daikin/g53028.svg'
-import daikinMarkDetail from '../assets/logos/daikin/g53032.svg'
-import daikinA from '../assets/logos/daikin/g53036.svg'
-import daikinD from '../assets/logos/daikin/g53040.svg'
-import daikinI from '../assets/logos/daikin/g53044.svg'
-import daikinK from '../assets/logos/daikin/g53048.svg'
-import daikinLetter from '../assets/logos/daikin/g53052.svg'
-import daikinN from '../assets/logos/daikin/g53056.svg'
 import fidelity from '../assets/logos/fidelity.svg'
 import greentechMark from '../assets/logos/greentech/mark.svg'
 import greentechName from '../assets/logos/greentech/name.svg'
@@ -32,7 +24,7 @@ import oldRepublic from '../assets/logos/old-republic.svg'
 import threeE from '../assets/logos/3e.svg'
 import type { BrandId } from '../modes'
 
-export type LogoBrand = BrandId | '3e'
+export type LogoBrand = BrandId
 
 export type LogoImage = {
   kind: 'image'
@@ -46,7 +38,6 @@ export type LogoPart = {
   src: string
   left: string
   top: string
-  flip?: boolean
 }
 
 export type LogoParts = {
@@ -58,23 +49,6 @@ export type LogoParts = {
 }
 
 export type LogoAsset = LogoImage | LogoParts
-
-const daikin: LogoParts = {
-  kind: 'parts',
-  width: 226.153839,
-  height: 48,
-  label: 'Daikin',
-  parts: [
-    { src: daikinMark, left: '0%', top: '2.04%', flip: true },
-    { src: daikinMarkDetail, left: '0%', top: '2.04%', flip: true },
-    { src: daikinLetter, left: '19.66%', top: '23.08%', flip: true },
-    { src: daikinD, left: '34.85%', top: '23.07%', flip: true },
-    { src: daikinA, left: '51.26%', top: '23.07%', flip: true },
-    { src: daikinK, left: '58.92%', top: '23.07%', flip: true },
-    { src: daikinI, left: '75.1%', top: '23.07%', flip: true },
-    { src: daikinN, left: '82.91%', top: '23.07%', flip: true },
-  ],
-}
 
 const greentech: LogoParts = {
   kind: 'parts',
@@ -115,7 +89,7 @@ export const logos: Partial<Record<LogoBrand, LogoAsset>> = {
   cinch: { kind: 'image', src: cinch, width: 133, height: 48, label: 'Cinch' },
   costco: { kind: 'image', src: costco, width: 173.452, height: 48, label: 'Costco' },
   crane: { kind: 'image', src: crane, width: 183.206, height: 48, label: 'Crane' },
-  daikin,
+  daikin: { kind: 'image', src: threeE, width: 38, height: 48, label: 'Daikin' },
   fidelity: { kind: 'image', src: fidelity, width: 107.675, height: 40.4886, label: 'Fidelity' },
   greentech,
   homesolutions,
@@ -127,5 +101,4 @@ export const logos: Partial<Record<LogoBrand, LogoAsset>> = {
     height: 47.3775,
     label: 'Old Republic',
   },
-  '3e': { kind: 'image', src: threeE, width: 38, height: 48, label: '3E' },
 }

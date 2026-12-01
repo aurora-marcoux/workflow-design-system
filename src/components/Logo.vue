@@ -6,10 +6,7 @@ import { logos, type LogoBrand } from './logos'
 
 const props = withDefaults(
   defineProps<{
-    /**
-     * Which logo to show. Current follows the active brand.
-     * 3E is not a brand mode; set it here to show that mark.
-     */
+    /** Which logo to show. Current follows the active brand. Daikin uses the 3E mark. */
     brand?: LogoBrand | 'current'
   }>(),
   { brand: 'current' },
@@ -45,7 +42,6 @@ const asset = computed(() => logos[props.brand === 'current' ? active.value : pr
         :src="part.src"
         alt=""
         aria-hidden="true"
-        :class="{ 'wf-logo__flip': part.flip }"
         :style="{ left: part.left, top: part.top }"
       />
     </span>
@@ -67,9 +63,5 @@ const asset = computed(() => logos[props.brand === 'current' ? active.value : pr
 
 .wf-logo--parts img {
   position: absolute;
-}
-
-.wf-logo__flip {
-  transform: scaleY(-1);
 }
 </style>

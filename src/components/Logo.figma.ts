@@ -11,7 +11,7 @@ const brand = instance.getEnum('brand-type', {
   cinch: 'cinch',
   fidelity: 'fidelity',
   'old republic': 'old-republic',
-  '3E': '3e',
+  '3E': 'daikin',
 })
 
 export default {

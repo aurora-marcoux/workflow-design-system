@@ -21,7 +21,6 @@ const meta = preview.meta({
       control: 'select',
       options: [
         'current',
-        '3e',
         'acme',
         'am',
         'astros',
@@ -36,14 +35,14 @@ const meta = preview.meta({
         'old-republic',
       ],
       description:
-        'Current follows the Brand toolbar. Pick a brand to pin that logo. 3E is not a brand mode, so it only shows when pinned.',
+        'Current follows the Brand toolbar. Pick a brand to pin that logo. Daikin uses the 3E mark.',
     },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'Shows the logo for the active brand. Every brand mode has artwork. 3E is available when brand is set to 3e.',
+          'Shows the logo for the active brand. Every brand mode has artwork. Daikin uses the 3E mark.',
       },
     },
   },
@@ -89,6 +88,5 @@ export const Default = meta.story({
     await expect(canvas.getByRole('img', { name: 'Landrys' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'AM Conservation' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'Old Republic' })).toBeVisible()
-    await expect(canvas.getByRole('img', { name: '3E' })).toBeVisible()
   },
 })
