@@ -41,3 +41,12 @@ export const Primary = meta.story({
     await expect(args.onClick).toHaveBeenCalled()
   },
 })
+
+export const Secondary = meta.story({
+  args: { variant: 'secondary' },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Button Label' })
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalled()
+  },
+})
