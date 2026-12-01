@@ -1,3 +1,5 @@
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/vue3-vite'
 import { h, resolveComponent } from 'vue'
 
@@ -6,6 +8,10 @@ import '../src/styles/tokens.css'
 import '../src/styles/base.css'
 
 export default definePreview({
+  // Storybook 11 composes only the addons listed here. Addon entries in main.ts
+  // still load their manager UI, but their preview annotations (including the
+  // docs renderer) are dropped unless they are passed in.
+  addons: [addonDocs(), addonA11y()],
   globalTypes: {
     brand: {
       description: 'Figma alias and mapped variable mode',

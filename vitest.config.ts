@@ -9,6 +9,9 @@ import { defineConfig } from 'vitest/config'
 const root = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
+  optimizeDeps: {
+    include: ['vue'],
+  },
   test: {
     projects: [
       {
