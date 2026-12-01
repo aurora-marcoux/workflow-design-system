@@ -3,23 +3,18 @@ import { computed, ref, useId, watch } from 'vue'
 import '@mdi/font/css/materialdesignicons.css'
 import LabelDisplay from './LabelDisplay.vue'
 
-export type TextFieldState =
-  | 'default'
-  | 'focused'
-  | 'error'
-  | 'disabled'
-  | 'type-ahead'
-  | 'success'
-  | 'invalid'
-  | 'search'
+export type TextFieldVariant = 'default' | 'typeAhead' | 'search'
+export type TextFieldState = 'default' | 'focused' | 'error' | 'disabled' | 'success'
 
 const props = withDefaults(
   defineProps<{
+    /** The kind of field. typeAhead suggests while typing. search adds the search button. */
+    variant?: TextFieldVariant
     state?: TextFieldState
     /** Text in the field. */
     value?: string
     placeholder?: string
-    /** Suggestions shown when state is type-ahead. */
+    /** Suggestions offered while typing in a typeAhead field. */
     options?: string[]
     /** Shows the label above the field. */
     showLabel?: boolean
@@ -31,6 +26,7 @@ const props = withDefaults(
     supportLabel?: string
   }>(),
   {
+    variant: 'default',
     state: 'default',
     value: '',
     placeholder: '',
@@ -52,6 +48,7 @@ const emit = defineEmits<{
 const inputId = useId()
 const listId = useId()
 const text = ref(props.value)
+const editing = ref(false)
 
 watch(
   () => props.value,
@@ -60,22 +57,60 @@ watch(
   },
 )
 
+watch(
+  () => [props.variant, props.state] as const,
+  () => {
+    if (props.variant !== 'typeAhead' || props.state === 'disabled' || props.state === 'success') {
+      editing.value = false
+    }
+  },
+)
+
 const disabled = computed(() => props.state === 'disabled')
-const invalid = computed(() => props.state === 'error' || props.state === 'invalid')
+const invalid = computed(() => props.state === 'error')
+const suggesting = computed(
+  () =>
+    props.variant === 'typeAhead' &&
+    editing.value &&
+    text.value.trim().length > 0 &&
+    props.state !== 'disabled' &&
+    props.state !== 'success',
+)
+const matches = computed(() => {
+  const query = text.value.trim().toLowerCase()
+  return props.options.filter((option) => option.toLowerCase().includes(query))
+})
 const inputPlaceholder = computed(() => {
   if (props.placeholder) return props.placeholder
-  if (props.state === 'search') return 'Search...'
+  if (props.variant === 'search') return 'Search...'
   return ''
 })
 
 function onInput(event: Event) {
   const next = (event.target as HTMLInputElement).value
   text.value = next
+  editing.value = props.variant === 'typeAhead' && next.trim().length > 0
   emit('update:value', next)
+}
+
+function onFocus() {
+  if (
+    props.variant === 'typeAhead' &&
+    text.value.trim() &&
+    props.state !== 'disabled' &&
+    props.state !== 'success'
+  ) {
+    editing.value = true
+  }
+}
+
+function onBlur() {
+  editing.value = false
 }
 
 function choose(option: string) {
   text.value = option
+  editing.value = false
   emit('update:value', option)
   emit('select', option)
 }
@@ -85,7 +120,7 @@ function submitSearch() {
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (props.state === 'search' && event.key === 'Enter') {
+  if (props.variant === 'search' && event.key === 'Enter') {
     event.preventDefault()
     submitSearch()
   }
@@ -103,7 +138,7 @@ function onKeydown(event: KeyboardEvent) {
       :support-label="supportLabel"
     />
     <div class="wf-field__box">
-      <div class="wf-field__control" :data-state="state">
+      <div class="wf-field__control" :data-variant="variant" :data-state="state">
         <input
           :id="inputId"
           class="wf-field__input"
@@ -114,15 +149,17 @@ function onKeydown(event: KeyboardEvent) {
           :required="required && showLabel"
           :aria-invalid="invalid || undefined"
           :aria-label="showLabel ? undefined : label"
-          :role="state === 'type-ahead' ? 'combobox' : undefined"
-          :aria-expanded="state === 'type-ahead' ? true : undefined"
-          :aria-controls="state === 'type-ahead' ? listId : undefined"
-          :aria-autocomplete="state === 'type-ahead' ? 'list' : undefined"
+          :role="variant === 'typeAhead' ? 'combobox' : undefined"
+          :aria-expanded="variant === 'typeAhead' ? String(suggesting) : undefined"
+          :aria-controls="suggesting ? listId : undefined"
+          :aria-autocomplete="variant === 'typeAhead' ? 'list' : undefined"
           @input="onInput"
+          @focus="onFocus"
+          @blur="onBlur"
           @keydown="onKeydown"
         />
-        <span v-if="state === 'type-ahead'" class="wf-field__dots" aria-hidden="true">
-          <i /><i /><i />
+        <span v-if="suggesting" class="wf-field__dots" role="status" aria-label="Loading">
+          <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
         </span>
         <span
           v-else-if="state === 'success'"
@@ -131,30 +168,37 @@ function onKeydown(event: KeyboardEvent) {
           aria-hidden="true"
         />
         <span
-          v-else-if="state === 'invalid'"
+          v-else-if="state === 'error' && variant === 'typeAhead'"
           class="wf-field__status mdi mdi-close"
-          data-kind="invalid"
+          data-kind="error"
           aria-hidden="true"
         />
         <button
-          v-else-if="state === 'search'"
+          v-if="variant === 'search'"
           class="wf-field__search"
           type="button"
           aria-label="Search"
+          :disabled="disabled"
           @click="submitSearch"
         >
           <span class="mdi mdi-magnify" aria-hidden="true" />
         </button>
       </div>
       <ul
-        v-if="state === 'type-ahead'"
+        v-if="suggesting && matches.length"
         :id="listId"
         class="wf-field__menu"
         role="listbox"
         :aria-label="label"
       >
-        <li v-for="option in options" :key="option" role="presentation">
-          <button class="wf-field__option" type="button" role="option" @click="choose(option)">
+        <li v-for="option in matches" :key="option" role="presentation">
+          <button
+            class="wf-field__option"
+            type="button"
+            role="option"
+            @mousedown.prevent
+            @click="choose(option)"
+          >
             {{ option }}
           </button>
         </li>
@@ -188,14 +232,12 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .wf-field__control[data-state='focused'],
-.wf-field__control[data-state='type-ahead'],
 .wf-field__control[data-state='default']:focus-within {
   border-color: var(--color-border-focus);
   border-width: 2px;
 }
 
-.wf-field__control[data-state='error'],
-.wf-field__control[data-state='invalid'] {
+.wf-field__control[data-state='error'] {
   border-color: var(--color-border-error);
   border-width: 2px;
 }
@@ -209,7 +251,7 @@ function onKeydown(event: KeyboardEvent) {
   background: var(--color-surface-disabled);
 }
 
-.wf-field__control[data-state='search'] {
+.wf-field__control[data-variant='search'] {
   overflow: hidden;
   padding: 0;
 }
@@ -248,7 +290,7 @@ function onKeydown(event: KeyboardEvent) {
   cursor: not-allowed;
 }
 
-.wf-field__control[data-state='search'] .wf-field__input {
+.wf-field__control[data-variant='search'] .wf-field__input {
   padding: 0 var(--space-12);
 }
 
@@ -289,8 +331,14 @@ function onKeydown(event: KeyboardEvent) {
   color: var(--color-icons-success);
 }
 
-.wf-field__status[data-kind='invalid'] {
+.wf-field__status[data-kind='error'] {
   color: var(--color-text-body-primary);
+}
+
+.wf-field__search:disabled {
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
 }
 
 .wf-field__search {

@@ -38,7 +38,7 @@ const query = ref('')
         support
         support-label="Shown on the work order."
       />
-      <TextField v-model:value="query" label="Search" :show-label="false" state="search" />
+      <TextField v-model:value="query" label="Search" :show-label="false" variant="search" />
     </section>
   </div>
 </template>

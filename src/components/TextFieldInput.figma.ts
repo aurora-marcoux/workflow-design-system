@@ -5,23 +5,32 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-const state = instance.getEnum('state', {
+const mode = instance.getEnum('state', {
   default: 'default',
   focused: 'focused',
   filled: 'default',
   error: 'error',
   disabled: 'disabled',
   disabledfilled: 'disabled',
-  'Type Ahead': 'type-ahead',
-  'Type Ahead - Clear': 'success',
-  'Type Ahead - Error': 'invalid',
+  'Type Ahead': 'typeAhead',
+  'Type Ahead - Clear': 'typeAhead-success',
+  'Type Ahead - Error': 'typeAhead-error',
   'search-empty': 'search',
   'search-value': 'search',
 })
+const variant = mode.indexOf('typeAhead') === 0 ? 'typeAhead' : mode === 'search' ? 'search' : 'default'
+const state =
+  mode === 'typeAhead-success'
+    ? 'success'
+    : mode === 'typeAhead-error'
+      ? 'error'
+      : mode === 'typeAhead' || mode === 'search'
+        ? 'default'
+        : mode
 
 export default {
   example: figma.code`
-    <TextField :show-label="false" state="${state}" label="Label display" />
+    <TextField variant="${variant}" state="${state}" :show-label="false" label="Label display" />
   `,
   imports: ['import TextField from "./TextField.vue"'],
   id: 'text-field-input',

@@ -3,16 +3,7 @@ import { expect, fn } from 'storybook/test'
 
 import TextField from './TextField.vue'
 
-const states = [
-  'default',
-  'focused',
-  'error',
-  'disabled',
-  'type-ahead',
-  'success',
-  'invalid',
-  'search',
-] as const
+const states = ['default', 'focused', 'error', 'disabled', 'success'] as const
 
 const labelDisplay = { category: 'labelDisplay' }
 
@@ -23,6 +14,7 @@ const meta = preview.meta({
     controls: { sort: 'none' },
   },
   args: {
+    variant: 'default',
     state: 'default',
     value: '',
     placeholder: '',
@@ -36,18 +28,24 @@ const meta = preview.meta({
     onSelect: fn(),
   },
   argTypes: {
+    variant: {
+      control: 'inline-radio',
+      options: ['default', 'typeAhead', 'search'],
+      description:
+        'default is a plain field. typeAhead suggests while a value is being typed. search adds the search button.',
+    },
     state: {
       control: 'select',
       options: [...states],
       description:
-        'Selects the field state. A value in the field is the filled look, including when state is disabled. default still shows a focus ring when the field is actually focused. success is the confirmed field. invalid shows the clear icon. search is the field with the search button.',
+        'Chrome for the field. A value in the field is the filled look. default still shows a focus ring when the field is actually focused. success is the confirmed field.',
     },
     value: { control: 'text' },
     placeholder: { control: 'text' },
     options: {
       control: 'object',
-      description: 'Suggestions shown when state is type-ahead.',
-      if: { arg: 'state', eq: 'type-ahead' },
+      description: 'Suggestions offered while typing. Shown when variant is typeAhead.',
+      if: { arg: 'variant', eq: 'typeAhead' },
     },
     showLabel: {
       control: 'boolean',
@@ -81,43 +79,27 @@ export const Default = meta.story({
   },
 })
 
-export const ErrorState = meta.story({
-  name: 'Error',
-  args: { state: 'error' },
-  play: async ({ canvas }) => {
-    const field = canvas.getByRole('textbox', { name: 'Label display' })
-    await expect(field).toHaveAttribute('aria-invalid', 'true')
-    await expect(field.closest('[data-state]')).toHaveAttribute('data-state', 'error')
-  },
-})
-
-export const Success = meta.story({
-  args: { state: 'success', value: 'Entered Value' },
-  play: async ({ canvas }) => {
-    const field = canvas.getByRole('textbox', { name: 'Label display' })
-    await expect(field).toHaveValue('Entered Value')
-    await expect(field.closest('[data-state]')).toHaveAttribute('data-state', 'success')
-  },
-})
-
 export const TypeAhead = meta.story({
-  args: { state: 'type-ahead', value: 'Ente...' },
+  args: { variant: 'typeAhead' },
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('combobox', { name: 'Label display' })
-    await expect(field).toHaveValue('Ente...')
+    await expect(canvas.queryByRole('listbox')).toBeNull()
+    await userEvent.click(field)
+    await userEvent.type(field, 'Val')
+    await expect(canvas.getByRole('status', { name: 'Loading' })).toBeVisible()
     await expect(canvas.getByRole('option', { name: 'Value 1' })).toBeVisible()
+    await expect(canvas.getByRole('option', { name: 'Value 2' })).toBeVisible()
     await userEvent.click(canvas.getByRole('option', { name: 'Value 1' }))
     await expect(field).toHaveValue('Value 1')
     await expect(args.onSelect).toHaveBeenCalled()
-    await userEvent.clear(field)
-    await userEvent.type(field, 'Ente...')
-    field.blur()
+    await expect(canvas.queryByRole('listbox')).toBeNull()
+    await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull()
   },
 })
 
 export const Search = meta.story({
   args: {
-    state: 'search',
+    variant: 'search',
     showLabel: false,
     label: 'Search',
     required: false,

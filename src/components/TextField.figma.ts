@@ -9,21 +9,24 @@ const showLabel = instance.getEnum('label', {
   true: 'true',
   false: 'false',
 })
-const state = instance.getEnum('state', {
+const mode = instance.getEnum('state', {
   default: 'default',
   focused: 'focused',
   error: 'error',
   disabled: 'disabled',
   disabledfilled: 'disabled',
   filled: 'default',
-  'type-ahead': 'type-ahead',
+  'type-ahead': 'typeAhead',
 })
+const variant = mode === 'typeAhead' ? 'typeAhead' : 'default'
+const state = mode === 'typeAhead' ? 'default' : mode
 
 export default {
   example: figma.code`
     <TextField
-      :show-label="${showLabel}"
+      variant="${variant}"
       state="${state}"
+      :show-label="${showLabel}"
       label="Label display"
       required
     />
