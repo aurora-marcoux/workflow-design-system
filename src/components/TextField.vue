@@ -156,7 +156,7 @@ function onKeydown(event: KeyboardEvent) {
           :aria-invalid="invalid || undefined"
           :aria-label="showLabel ? undefined : label"
           :role="variant === 'typeAhead' ? 'combobox' : undefined"
-          :aria-expanded="variant === 'typeAhead' ? String(suggesting) : undefined"
+          :aria-expanded="variant === 'typeAhead' ? (suggesting ? 'true' : 'false') : undefined"
           :aria-controls="suggesting ? listId : undefined"
           :aria-autocomplete="variant === 'typeAhead' ? 'list' : undefined"
           @input="onInput"
