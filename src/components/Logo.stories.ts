@@ -24,9 +24,14 @@ const meta = preview.meta({
         '3e',
         'acme',
         'am',
+        'astros',
         'cinch',
+        'costco',
+        'crane',
         'daikin',
         'fidelity',
+        'greentech',
+        'homesolutions',
         'landrys',
         'old-republic',
       ],
@@ -38,7 +43,7 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'Shows the logo for the active brand. Acme, AM Conservation, Cinch, Daikin, Fidelity, Landrys, and Old Republic have artwork. Other brands leave this empty. 3E is available when brand is set to 3e.',
+          'Shows the logo for the active brand. Every brand mode has artwork. 3E is available when brand is set to 3e.',
       },
     },
   },
@@ -71,9 +76,14 @@ export const Default = meta.story({
     `,
   }),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('This brand does not have a logo.')).toBeVisible()
-    await expect(canvas.getAllByRole('img', { name: 'Acme' })).toHaveLength(1)
+    await expect(canvas.getAllByRole('img', { name: 'GreenTech' })).toHaveLength(2)
+    await expect(canvas.queryByText('This brand does not have a logo.')).toBeNull()
+    await expect(canvas.getByRole('img', { name: 'Acme' })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: 'Astros' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'Cinch' })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: 'Costco' })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: 'Crane' })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: 'Home Solutions' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'Daikin' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'Fidelity' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'Landrys' })).toBeVisible()

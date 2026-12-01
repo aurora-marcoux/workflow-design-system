@@ -45,6 +45,7 @@ const asset = computed(() => logos[props.brand === 'current' ? active.value : pr
         :src="part.src"
         alt=""
         aria-hidden="true"
+        :class="{ 'wf-logo__flip': part.flip }"
         :style="{ left: part.left, top: part.top }"
       />
     </span>
@@ -66,6 +67,9 @@ const asset = computed(() => logos[props.brand === 'current' ? active.value : pr
 
 .wf-logo--parts img {
   position: absolute;
+}
+
+.wf-logo__flip {
   transform: scaleY(-1);
 }
 </style>
