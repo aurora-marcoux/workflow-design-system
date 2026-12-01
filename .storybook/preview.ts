@@ -1,7 +1,7 @@
 import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/vue3-vite'
-import { h, resolveComponent } from 'vue'
+import { computed, h, resolveComponent, watch } from 'vue'
 
 import { brands, defaultBrand } from '../src/modes'
 import '../src/styles/tokens.css'
@@ -26,29 +26,36 @@ export default definePreview({
     brand: defaultBrand,
   },
   decorators: [
-    (story, context) => {
-      const brand = context.globals.brand || defaultBrand
-      if (typeof document !== 'undefined') {
-        document.documentElement.dataset.brand = brand
-      }
-      return {
-        setup() {
-          return () => {
-            const storyComponent = resolveComponent('story')
-            return h(
-              'div',
-              {
-                class: 'wf-canvas',
-                'data-brand': brand,
-                style:
-                  'background:var(--color-surface-page); color:var(--color-text-body-primary); padding:24px;',
-              },
-              [h(storyComponent)],
-            )
-          }
-        },
-      }
-    },
+    (_story, context) => ({
+      setup() {
+        // Storybook keeps the Vue app mounted when the toolbar changes, and only
+        // mutates this reactive globals object. Reading it here lets the canvas
+        // attribute update; a stale data-brand would hide the new tokens.
+        const brand = computed(() => context.globals.brand || defaultBrand)
+        watch(
+          brand,
+          (value) => {
+            if (typeof document !== 'undefined') {
+              document.documentElement.dataset.brand = value
+            }
+          },
+          { immediate: true },
+        )
+        return () => {
+          const storyComponent = resolveComponent('story')
+          return h(
+            'div',
+            {
+              class: 'wf-canvas',
+              'data-brand': brand.value,
+              style:
+                'background:var(--color-surface-page); color:var(--color-text-body-primary); padding:24px;',
+            },
+            [h(storyComponent)],
+          )
+        }
+      },
+    }),
   ],
   parameters: {
     controls: {
