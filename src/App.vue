@@ -7,6 +7,7 @@ import Checkbox from './components/Checkbox.vue'
 import CheckboxGroup from './components/CheckboxGroup.vue'
 import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
+import RadioGroup from './components/RadioGroup.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -17,6 +18,7 @@ const query = ref('')
 const trade = ref('')
 const filter = ref(false)
 const services = ref<string[]>([])
+const visit = ref('')
 </script>
 
 <template>
@@ -58,6 +60,15 @@ const services = ref<string[]>([])
         :options="['HVAC', 'Plumbing', 'Electrical']"
       />
       <Checkbox v-model:checked="filter" label="Include filter replacement" />
+      <RadioGroup
+        v-model:value="visit"
+        label="Visit window"
+        :options="[
+          { label: 'Morning', value: 'morning' },
+          { label: 'Afternoon', value: 'afternoon' },
+          { label: 'Evening', value: 'evening' },
+        ]"
+      />
       <CheckboxGroup
         v-model:value="services"
         label="Included services"
