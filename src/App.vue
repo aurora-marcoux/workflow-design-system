@@ -4,6 +4,7 @@ import { activeBrandKey } from './brand'
 import Button from './components/Button.vue'
 import Card from './components/Card.vue'
 import Checkbox from './components/Checkbox.vue'
+import CheckboxGroup from './components/CheckboxGroup.vue'
 import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
 import TextField from './components/TextField.vue'
@@ -15,6 +16,7 @@ const project = ref('')
 const query = ref('')
 const trade = ref('')
 const filter = ref(false)
+const services = ref<string[]>([])
 </script>
 
 <template>
@@ -56,6 +58,15 @@ const filter = ref(false)
         :options="['HVAC', 'Plumbing', 'Electrical']"
       />
       <Checkbox v-model:checked="filter" label="Include filter replacement" />
+      <CheckboxGroup
+        v-model:value="services"
+        label="Included services"
+        :options="[
+          { label: 'Filter replacement', value: 'filter' },
+          { label: 'Coil cleaning', value: 'coil' },
+          { label: 'Thermostat check', value: 'thermostat' },
+        ]"
+      />
       <Card title="My system">
         <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
       </Card>
