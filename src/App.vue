@@ -11,6 +11,7 @@ import Logo from './components/Logo.vue'
 import Modal from './components/Modal.vue'
 import RadioGroup from './components/RadioGroup.vue'
 import Search from './components/Search.vue'
+import SectionButton from './components/SectionButton.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -19,6 +20,7 @@ provide(activeBrandKey, brand)
 const project = ref('')
 const query = ref('')
 const phone = ref('')
+const heatPump = ref(false)
 const trade = ref('')
 const filter = ref(false)
 const services = ref<string[]>([])
@@ -60,6 +62,7 @@ const review = ref(false)
         support-label="Shown on the work order."
       />
       <TextField v-model:value="phone" label="Phone" variant="phone" />
+      <SectionButton v-model:selected="heatPump" label="Heat pump" supporting-label="North side" />
       <Search v-model:value="query" />
       <Dropdown
         v-model:value="trade"
