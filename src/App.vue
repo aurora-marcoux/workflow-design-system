@@ -8,6 +8,7 @@ import CheckboxGroup from './components/CheckboxGroup.vue'
 import Drawer from './components/Drawer.vue'
 import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
+import Modal from './components/Modal.vue'
 import RadioGroup from './components/RadioGroup.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
@@ -21,6 +22,7 @@ const filter = ref(false)
 const services = ref<string[]>([])
 const visit = ref('')
 const details = ref(false)
+const review = ref(false)
 </script>
 
 <template>
@@ -46,6 +48,7 @@ const details = ref(false)
       <Button size="small" icon="trailing" state="hover">Hover</Button>
       <Button state="disabled">Unavailable</Button>
       <Button variant="secondary" icon="none" @click="details = true">System details</Button>
+      <Button variant="secondary" icon="none" @click="review = true">Review order</Button>
     </section>
     <section class="app__fields">
       <TextField
@@ -80,6 +83,13 @@ const details = ref(false)
           { label: 'Coil cleaning', value: 'coil' },
           { label: 'Thermostat check', value: 'thermostat' },
         ]"
+      />
+      <Modal
+        v-model:open="review"
+        title="Review order"
+        description="Confirm the visit window and the services on this work order."
+        secondary-label="Keep editing"
+        primary-label="Confirm"
       />
       <Drawer v-model:open="details" variant="desktop" title="System details">
         <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
