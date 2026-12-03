@@ -116,11 +116,11 @@ function onChange(event: Event) {
   background: var(--color-surface-primary);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
-  height: 20px;
+  height: 16px;
   left: 4px;
   position: absolute;
-  top: 2px;
-  width: 20px;
+  top: 4px;
+  width: 16px;
 }
 
 .wf-toggle[data-on='true'] .wf-toggle__track {
@@ -129,7 +129,7 @@ function onChange(event: Event) {
 
 .wf-toggle[data-on='true'] .wf-toggle__thumb {
   box-shadow: var(--shadow-sm);
-  left: 24px;
+  left: 28px;
 }
 
 .wf-toggle[data-state='hover'] .wf-toggle__track,
@@ -172,18 +172,6 @@ function onChange(event: Event) {
 .wf-toggle[data-state='active']:active .wf-toggle__thumb,
 .wf-toggle[data-state='active']:has(.wf-toggle__input:focus-visible) .wf-toggle__thumb {
   box-shadow: none;
-  height: 16px;
-  top: 4px;
-  width: 16px;
-}
-
-.wf-toggle[data-on='true'][data-state='hover'] .wf-toggle__thumb,
-.wf-toggle[data-on='true'][data-state='press'] .wf-toggle__thumb,
-.wf-toggle[data-on='true'][data-state='focus'] .wf-toggle__thumb,
-.wf-toggle[data-on='true'][data-state='active']:hover .wf-toggle__thumb,
-.wf-toggle[data-on='true'][data-state='active']:active .wf-toggle__thumb,
-.wf-toggle[data-on='true'][data-state='active']:has(.wf-toggle__input:focus-visible) .wf-toggle__thumb {
-  left: 28px;
 }
 
 .wf-toggle__label {
