@@ -12,7 +12,7 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'A radio button. Default is a 20px circle. Mobile is a 48px target around a 28px circle. Selected draws the center dot, disabled grays it out, and focused pins the focus ring. The label can be hidden.',
+          'A radio button. Default is a 20px circle. Mobile is a 48px target around a 28px circle. Selected fills the center with the same color as the ring. Disabled uses the lighter color, and focused pins the focus ring. The label can be hidden.',
       },
     },
   },
@@ -38,7 +38,7 @@ const meta = preview.meta({
       control: 'inline-radio',
       options: ['default', 'disabled', 'focused'],
       description:
-        'Default is the resting circle. Disabled grays it out and blocks changes. Focused pins the focus ring so it can be reviewed without the keyboard. A real keyboard focus still shows the ring while the state is default.',
+        'Default is the resting circle. Disabled blocks changes. Focused pins the focus ring so it can be reviewed without the keyboard. A real keyboard focus still shows the ring while the state is default.',
     },
     showLabel: {
       control: 'boolean',

@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-import dot from '../assets/icons/radio-dot.svg'
-import dotDisabled from '../assets/icons/radio-dot-disabled.svg'
 import ring from '../assets/icons/radio.svg'
 import ringDisabled from '../assets/icons/radio-disabled.svg'
 import ringMobile from '../assets/icons/radio-mobile.svg'
@@ -17,7 +15,7 @@ const props = withDefaults(
     /** Whether this radio is selected. */
     selected?: boolean
     /**
-     * Default is the resting circle. Disabled grays it out and blocks changes.
+     * Default is the resting circle. Disabled uses the lighter ring and blocks changes.
      * Focused pins the focus ring so it can be reviewed without the keyboard.
      */
     state?: RadioState
@@ -95,7 +93,7 @@ onBeforeUnmount(() => root.value?.removeEventListener('wf-restore', restore))
         @change="onChange"
       />
       <span class="wf-radio__disc" aria-hidden="true">
-        <img v-if="chosen" class="wf-radio__mark" :src="state === 'disabled' ? dotDisabled : dot" alt="" />
+        <span v-if="chosen" class="wf-radio__dot" />
         <img v-else class="wf-radio__mark" :src="ringSrc()" alt="" />
       </span>
     </span>
@@ -167,13 +165,30 @@ onBeforeUnmount(() => root.value?.removeEventListener('wf-restore', restore))
   width: 28px;
 }
 
-.wf-radio[data-selected='true'] .wf-radio__disc {
-  background: var(--color-surface-primary);
-  border: 1px solid var(--color-primary-500);
+.wf-radio[data-selected='true'] {
+  --wf-radio-mark: var(--color-primary-500);
 }
 
-.wf-radio[data-selected='true'][data-state='disabled'] .wf-radio__disc {
-  border-color: var(--color-primary-300);
+.wf-radio[data-selected='true'][data-state='disabled'] {
+  --wf-radio-mark: var(--color-primary-300);
+}
+
+.wf-radio[data-selected='true'] .wf-radio__disc {
+  background: var(--color-surface-primary);
+  border: 1px solid var(--wf-radio-mark);
+}
+
+.wf-radio__dot {
+  background: var(--wf-radio-mark);
+  border-radius: var(--radius-pill);
+  flex: none;
+  height: 12px;
+  width: 12px;
+}
+
+.wf-radio[data-variant='mobile'] .wf-radio__dot {
+  height: 20px;
+  width: 20px;
 }
 
 .wf-radio__input:focus-visible + .wf-radio__disc,
