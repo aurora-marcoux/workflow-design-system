@@ -2,6 +2,7 @@
 import { provide, ref } from 'vue'
 import { activeBrandKey } from './brand'
 import Button from './components/Button.vue'
+import Card from './components/Card.vue'
 import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
 import TextField from './components/TextField.vue'
@@ -52,6 +53,9 @@ const trade = ref('')
         support-label="Shown on the work order."
         :options="['HVAC', 'Plumbing', 'Electrical']"
       />
+      <Card title="My system">
+        <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
+      </Card>
     </section>
   </div>
 </template>
@@ -92,5 +96,9 @@ const trade = ref('')
   display: grid;
   gap: var(--space-24);
   margin-top: var(--space-32);
+}
+.app__note {
+  margin: 0;
+  max-width: 482px;
 }
 </style>
