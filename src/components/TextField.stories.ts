@@ -19,6 +19,8 @@ const meta = preview.meta({
     value: '',
     placeholder: '',
     options: ['Value 1', 'Value 2'],
+    symbol: '$',
+    symbolPosition: 'leading',
     showLabel: true,
     label: 'Label',
     required: true,
@@ -29,9 +31,9 @@ const meta = preview.meta({
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['default', 'typeAhead', 'phone'],
+      options: ['default', 'typeAhead', 'phone', 'symbol'],
       description:
-        'default is a plain field. typeAhead suggests while a value is being typed. phone accepts 10 digits and fills in the parentheses and dash.',
+        'default is a plain field. typeAhead suggests while a value is being typed. phone accepts 10 digits and fills in the parentheses and dash. symbol places a character on the leading or trailing side.',
     },
     state: {
       control: 'select',
@@ -45,6 +47,17 @@ const meta = preview.meta({
       control: 'object',
       description: 'Suggestions offered while typing. Shown when variant is typeAhead.',
       if: { arg: 'variant', eq: 'typeAhead' },
+    },
+    symbol: {
+      control: 'text',
+      description: 'Character shown beside the field, such as $ or %.',
+      if: { arg: 'variant', eq: 'symbol' },
+    },
+    symbolPosition: {
+      control: 'inline-radio',
+      options: ['leading', 'trailing'],
+      description: 'Which side of the field the symbol sits on.',
+      if: { arg: 'variant', eq: 'symbol' },
     },
     showLabel: {
       control: 'boolean',
@@ -111,5 +124,97 @@ export const Phone = meta.story({
     await userEvent.clear(field)
     await expect(field).toHaveValue('')
     field.blur()
+  },
+})
+
+export const Symbol = meta.story({
+  args: { variant: 'symbol', symbol: '$', symbolPosition: 'leading' },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    const mark = canvas.getByText('$')
+    await expect(mark.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await userEvent.type(field, '1,000.00')
+    await expect(field).toHaveValue('1,000.00')
+    await userEvent.clear(field)
+    field.blur()
+  },
+})
+
+export const SymbolTrailing = meta.story({
+  name: 'Symbol trailing',
+  args: { variant: 'symbol', symbol: '%', symbolPosition: 'trailing' },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    const mark = canvas.getByText('%')
+    await expect(field.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await userEvent.type(field, '12')
+    await expect(field).toHaveValue('12')
+    await userEvent.clear(field)
+    field.blur()
+  },
+})
+
+export const SymbolFocused = meta.story({
+  name: 'Symbol focused',
+  args: { variant: 'symbol', symbol: '$', symbolPosition: 'leading', state: 'focused' },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    await expect(field.closest('[data-state]')).toHaveAttribute('data-state', 'focused')
+  },
+})
+
+export const SymbolFilled = meta.story({
+  name: 'Symbol filled',
+  args: { variant: 'symbol', symbol: '$', symbolPosition: 'leading', value: '1,000.00' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Label' })).toHaveValue('1,000.00')
+  },
+})
+
+export const SymbolErrorState = meta.story({
+  name: 'Symbol error',
+  args: { variant: 'symbol', symbol: '$', symbolPosition: 'leading', state: 'error' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Label' })).toHaveAttribute('aria-invalid', 'true')
+  },
+})
+
+export const SymbolDisabled = meta.story({
+  name: 'Symbol disabled',
+  args: { variant: 'symbol', symbol: '$', symbolPosition: 'leading', state: 'disabled' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Label' })).toBeDisabled()
+  },
+})
+
+export const SymbolDisabledFilled = meta.story({
+  name: 'Symbol disabled filled',
+  args: {
+    variant: 'symbol',
+    symbol: '$',
+    symbolPosition: 'leading',
+    state: 'disabled',
+    value: '1,000.00',
+  },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    await expect(field).toBeDisabled()
+    await expect(field).toHaveValue('1,000.00')
+  },
+})
+
+export const SymbolConfirmed = meta.story({
+  name: 'Symbol confirmed',
+  args: {
+    variant: 'symbol',
+    symbol: '$',
+    symbolPosition: 'leading',
+    state: 'success',
+    value: '1,000.00',
+  },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    await expect(field).toHaveValue('1,000.00')
+    await expect(field.closest('[data-state]')).toHaveAttribute('data-state', 'success')
   },
 })

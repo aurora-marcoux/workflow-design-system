@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/Beu9s4UVKSJPjSfoGO0g6E/Workflow-Design-System?node-id=47-422
-// source=src/components/SymbolTextField.vue
-// component=SymbolTextField
+// url=https://www.figma.com/design/Beu9s4UVKSJPjSfoGO0g6E/Workflow-Design-System?node-id=47-425
+// source=src/components/TextField.vue
+// component=TextField
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -17,26 +17,23 @@ const mode = instance.getEnum('state', {
   disabled: 'disabled',
   disabledfilled: 'disabledfilled',
 })
-const state =
-  mode === 'disabledfilled' || mode === 'disabled'
-    ? 'disabled'
-    : mode === 'filled'
-      ? 'default'
-      : mode
+const state = mode === 'filled' ? 'default' : mode === 'disabledfilled' ? 'disabled' : mode
 const value = mode === 'filled' || mode === 'disabledfilled' ? '1,000.00' : ''
 
 export default {
   example: figma.code`
-    <SymbolTextField
-      variant="currency"
+    <TextField
+      variant="symbol"
       state="${state}"
       value="${value}"
+      symbol="$"
+      symbol-position="leading"
       :show-label="${showLabel}"
-      label="Label"
+      label="Label display"
       required
     />
   `,
-  imports: ['import SymbolTextField from "./SymbolTextField.vue"'],
+  imports: ['import TextField from "./TextField.vue"'],
   id: 'symbol-text-field',
   metadata: { nestable: true },
 }

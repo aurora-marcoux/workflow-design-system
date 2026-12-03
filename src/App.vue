@@ -10,7 +10,6 @@ import Dropdown from './components/Dropdown.vue'
 import Header from './components/Header.vue'
 import Modal from './components/Modal.vue'
 import QuantityStepper from './components/QuantityStepper.vue'
-import SymbolTextField from './components/SymbolTextField.vue'
 import RadioGroup from './components/RadioGroup.vue'
 import Search from './components/Search.vue'
 import SectionButton from './components/SectionButton.vue'
@@ -61,8 +60,6 @@ const review = ref(false)
       <Button variant="secondary" icon="none" @click="review = true">Review order</Button>
     </section>
     <section class="app__fields">
-      <SymbolTextField v-model:value="amount" label="Amount" />
-      <SymbolTextField v-model:value="rate" variant="percentage" label="Rate" />
       <QuantityStepper v-model:value="quantity" />
       <TextField
         v-model:value="project"
@@ -71,6 +68,20 @@ const review = ref(false)
         support-label="Shown on the work order."
       />
       <TextField v-model:value="phone" label="Phone" variant="phone" />
+      <TextField
+        v-model:value="amount"
+        label="Amount"
+        variant="symbol"
+        symbol="$"
+        symbol-position="leading"
+      />
+      <TextField
+        v-model:value="rate"
+        label="Rate"
+        variant="symbol"
+        symbol="%"
+        symbol-position="trailing"
+      />
       <SectionButton v-model:state="heatPump" label="Heat pump" supporting-label="North side" />
       <Search v-model:value="query" />
       <Dropdown

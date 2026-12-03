@@ -41,8 +41,7 @@ Storybook serves the catalog. `npm run build` writes that same catalog into `dis
 - Radio group, a label with a list of radio buttons under it
 - Search, a field with a button that submits the text
 - Section button, a choice with an optional image slot and supporting text
-- Symbol text field, a currency or percentage field with the symbol beside the value, including focus, error, disabled, and a filled value
-- Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, and phone number
+- Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, phone number, and a symbol on the leading or trailing side
 
 ## Code Connect
 
