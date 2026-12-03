@@ -5,6 +5,7 @@ import Button from './components/Button.vue'
 import Card from './components/Card.vue'
 import Checkbox from './components/Checkbox.vue'
 import CheckboxGroup from './components/CheckboxGroup.vue'
+import Drawer from './components/Drawer.vue'
 import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
 import RadioGroup from './components/RadioGroup.vue'
@@ -19,6 +20,7 @@ const trade = ref('')
 const filter = ref(false)
 const services = ref<string[]>([])
 const visit = ref('')
+const details = ref(false)
 </script>
 
 <template>
@@ -43,6 +45,7 @@ const visit = ref('')
       <Button variant="secondary" icon="none">Cancel</Button>
       <Button size="small" icon="trailing" state="hover">Hover</Button>
       <Button state="disabled">Unavailable</Button>
+      <Button variant="secondary" icon="none" @click="details = true">System details</Button>
     </section>
     <section class="app__fields">
       <TextField
@@ -78,6 +81,9 @@ const visit = ref('')
           { label: 'Thermostat check', value: 'thermostat' },
         ]"
       />
+      <Drawer v-model:open="details" variant="desktop" title="System details">
+        <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
+      </Drawer>
       <Card title="My system">
         <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
       </Card>
