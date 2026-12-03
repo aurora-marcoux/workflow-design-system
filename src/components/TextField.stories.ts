@@ -126,3 +126,16 @@ export const Phone = meta.story({
     field.blur()
   },
 })
+
+export const Symbol = meta.story({
+  args: { variant: 'symbol', symbol: '$', symbolPosition: 'leading' },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    const mark = canvas.getByText('$')
+    await expect(mark.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await userEvent.type(field, '1,000.00')
+    await expect(field).toHaveValue('1,000.00')
+    await userEvent.clear(field)
+    field.blur()
+  },
+})
