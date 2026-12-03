@@ -113,14 +113,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-/* The docs preview clips a fixed modal. Hold this one inside a tall frame.
-   These selectors outrank the scoped position and height rules. */
+/* In docs the modal stays in the page flow, so the preview hugs it.
+   The canvas already adds 24px around that box. These selectors outrank
+   the scoped position and height rules. */
 .docs-story .wf-modal-frame.wf-modal-frame {
-  height: 640px;
+  height: auto;
 }
 
 .docs-story .wf-modal-root.wf-modal-root {
-  position: absolute;
+  height: auto;
+  inset: auto;
+  padding: 0;
+  position: relative;
 }
 </style>
 
