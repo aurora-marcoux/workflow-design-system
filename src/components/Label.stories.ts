@@ -14,7 +14,7 @@ const meta = preview.meta({
     },
   },
   args: {
-    label: 'Label display',
+    label: 'Label',
     required: false,
     support: false,
     supportLabel: 'Support text here',
@@ -41,7 +41,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('Label display')).toBeVisible()
+    await expect(canvas.getByText('Label')).toBeVisible()
     await expect(canvas.queryByText('*')).toBeNull()
     await expect(canvas.queryByText('Support text here')).toBeNull()
   },

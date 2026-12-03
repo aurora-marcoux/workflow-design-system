@@ -15,7 +15,7 @@ withDefaults(
     id?: string
   }>(),
   {
-    label: 'Label display',
+    label: 'Label',
     required: false,
     support: false,
     supportLabel: 'Support text here',
