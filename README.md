@@ -31,18 +31,19 @@ Storybook serves the catalog. `npm run dev` serves a small page with the same br
 - Checkbox group, a label with a list of checkboxes under it
 - Drawer, rising from the bottom on mobile and entering from the right on desktop
 - Dropdown, with a label, open menu, selected value, and disabled state
+- Header, a bar with the brand logo. Web is taller with wider padding. Tablet and mobile are shorter.
 - Label, with the required asterisk and optional support text
 - Label display, a label above a plain-text value
 - Logo, which follows the active brand. Every brand mode has artwork.
 - Modal, with a title, description, close button, and two actions on the right
+- Quantity stepper, minus and plus around a count. Minus rests at zero. Disabled blocks both.
 - Radio, in a default circle and a larger mobile target, with selected, disabled, focus, and an optional label
 - Radio group, a label with a list of radio buttons under it
 - Search, a field with a button that submits the text
 - Section button, a choice with an optional image slot and supporting text
+- Symbol text field, a currency or percentage field with the symbol beside the value, including focus, error, disabled, and a filled value
 - Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, and phone number
-
-Navigation is not a component here yet.
 
 ## Code Connect
 
-Templates live next to the components: `Button.figma.ts`, `Card.figma.ts`, `Checkbox.figma.ts`, `CheckboxGroup.figma.ts`, `Drawer.figma.ts`, `Label.figma.ts`, `LabelDisplay.figma.ts`, `Modal.figma.ts`, `Radio.figma.ts`, `RadioGroup.figma.ts`, `SectionButton.figma.ts`, `TextField.figma.ts`, `TextFieldPhone.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.
+Templates live next to the components: `Button.figma.ts`, `Card.figma.ts`, `Checkbox.figma.ts`, `CheckboxGroup.figma.ts`, `Drawer.figma.ts`, `Header.figma.ts`, `Label.figma.ts`, `LabelDisplay.figma.ts`, `Modal.figma.ts`, `QuantityStepper.figma.ts`, `Radio.figma.ts`, `RadioGroup.figma.ts`, `SectionButton.figma.ts`, `SymbolTextField.figma.ts`, `SymbolField.figma.ts`, `TextField.figma.ts`, `TextFieldPhone.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.
