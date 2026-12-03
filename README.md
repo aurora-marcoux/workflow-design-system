@@ -27,6 +27,7 @@ Storybook serves the catalog. `npm run dev` serves a small page with the same br
 - Type ramp, spacing, radius, and shadows
 - Button, with size, variant, icon, and state
 - Card, with a title that opens and closes its content while keeping the content's width, and a slot for anything inside
+- Checkbox, in a default box and a larger mobile target, with checked, disabled, focus, and an optional label
 - Dropdown, with a label, open menu, selected value, and disabled state
 - Label display, with the required asterisk and optional support text
 - Logo, which follows the active brand. Every brand mode has artwork.
@@ -36,4 +37,4 @@ Overlays and navigation are not components here yet.
 
 ## Code Connect
 
-Templates live next to the components: `Button.figma.ts`, `LabelDisplay.figma.ts`, `TextField.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.
+Templates live next to the components: `Button.figma.ts`, `Card.figma.ts`, `Checkbox.figma.ts`, `LabelDisplay.figma.ts`, `TextField.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.

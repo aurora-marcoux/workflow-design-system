@@ -3,6 +3,7 @@ import { provide, ref } from 'vue'
 import { activeBrandKey } from './brand'
 import Button from './components/Button.vue'
 import Card from './components/Card.vue'
+import Checkbox from './components/Checkbox.vue'
 import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
 import TextField from './components/TextField.vue'
@@ -13,6 +14,7 @@ provide(activeBrandKey, brand)
 const project = ref('')
 const query = ref('')
 const trade = ref('')
+const filter = ref(false)
 </script>
 
 <template>
@@ -53,6 +55,7 @@ const trade = ref('')
         support-label="Shown on the work order."
         :options="['HVAC', 'Plumbing', 'Electrical']"
       />
+      <Checkbox v-model:checked="filter" label="Include filter replacement" />
       <Card title="My system">
         <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
       </Card>
