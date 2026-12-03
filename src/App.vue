@@ -14,6 +14,7 @@ import RadioGroup from './components/RadioGroup.vue'
 import Search from './components/Search.vue'
 import SectionButton from './components/SectionButton.vue'
 import Tabs from './components/Tabs.vue'
+import Toast from './components/Toast.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -63,6 +64,9 @@ const tab = ref(0)
     </section>
     <section class="app__fields">
       <Tabs v-model:value="tab" :count="3" />
+      <Toast />
+      <Toast variant="error" />
+      <Toast variant="info" />
       <QuantityStepper v-model:value="quantity" />
       <TextField
         v-model:value="project"
