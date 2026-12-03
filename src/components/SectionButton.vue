@@ -90,6 +90,10 @@ function toggle() {
   gap: var(--space-16);
 }
 
+.wf-section:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--color-border-focus);
+}
+
 .wf-section[data-state='selected'] {
   box-shadow: inset 0 0 0 2px var(--color-border-action);
 }

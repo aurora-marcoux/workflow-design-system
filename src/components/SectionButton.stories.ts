@@ -11,7 +11,7 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'A section button. Clicking it selects and clears the choice. Hovering a selected button deepens the border. An image sits above the label when image is on, and supporting text sits under the label.',
+          'A section button. Clicking it selects and clears the choice. Hovering draws the darker border. Selected uses the lighter border and the colored label. An image sits above the label when image is on, and supporting text sits under the label.',
       },
     },
   },
