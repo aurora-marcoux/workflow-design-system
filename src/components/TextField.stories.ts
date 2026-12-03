@@ -24,21 +24,20 @@ const meta = preview.meta({
     required: true,
     support: false,
     supportLabel: 'Support text here',
-    onSearch: fn(),
     onSelect: fn(),
   },
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['default', 'typeAhead', 'search'],
+      options: ['default', 'typeAhead', 'phone'],
       description:
-        'default is a plain field. typeAhead suggests while a value is being typed. search adds the search button.',
+        'default is a plain field. typeAhead suggests while a value is being typed. phone accepts 10 digits and fills in the parentheses and dash.',
     },
     state: {
       control: 'select',
       options: [...states],
       description:
-        'Chrome for the field. A value in the field is the filled look. default still shows a focus ring when the field is actually focused. success is the confirmed field. Search uses default, focused, and disabled.',
+        'Chrome for the field. A value in the field is the filled look. default still shows a focus ring when the field is actually focused. success is the confirmed field.',
     },
     value: { control: 'text' },
     placeholder: { control: 'text' },
@@ -100,26 +99,17 @@ export const TypeAhead = meta.story({
   },
 })
 
-export const Search = meta.story({
-  args: {
-    variant: 'search',
-    showLabel: false,
-    label: 'Search',
-    required: false,
-    placeholder: 'Search...',
-  },
-  argTypes: {
-    state: {
-      options: ['default', 'focused', 'disabled'],
-      description: 'Search uses default, focused, and disabled.',
-    },
-  },
-  play: async ({ args, canvas, userEvent }) => {
-    const field = canvas.getByRole('textbox', { name: 'Search' })
-    await expect(field).toHaveAttribute('placeholder', 'Search...')
-    const button = canvas.getByRole('button', { name: 'Search' })
-    await userEvent.click(button)
-    await expect(args.onSearch).toHaveBeenCalled()
-    button.blur()
+export const Phone = meta.story({
+  args: { variant: 'phone' },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    await expect(field).toHaveAttribute('placeholder', '(___) ___-____')
+    await userEvent.type(field, '12ab34567890123')
+    await expect(field).toHaveValue('(123) 456-7890')
+    await userEvent.type(field, '{Backspace}')
+    await expect(field).toHaveValue('(123) 456-789')
+    await userEvent.clear(field)
+    await expect(field).toHaveValue('')
+    field.blur()
   },
 })

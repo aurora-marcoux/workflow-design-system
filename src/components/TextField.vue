@@ -3,12 +3,12 @@ import { computed, ref, useId, watch } from 'vue'
 import '@mdi/font/css/materialdesignicons.css'
 import Label from './Label.vue'
 
-export type TextFieldVariant = 'default' | 'typeAhead' | 'search'
+export type TextFieldVariant = 'default' | 'typeAhead' | 'phone'
 export type TextFieldState = 'default' | 'focused' | 'error' | 'disabled' | 'success'
 
 const props = withDefaults(
   defineProps<{
-    /** The kind of field. typeAhead suggests while typing. search adds the search button. */
+    /** The kind of field. typeAhead suggests while typing. phone accepts a 10-digit number. */
     variant?: TextFieldVariant
     state?: TextFieldState
     /** Text in the field. */
@@ -41,19 +41,35 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   'update:value': [value: string]
-  search: [value: string]
   select: [value: string]
 }>()
 
+const phonePlaceholder = '(___) ___-____'
+
+function formatPhone(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 10)
+  if (digits.length === 0) return ''
+  if (digits.length < 4) return `(${digits}`
+  if (digits.length < 7) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`
+  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
+}
+
 const inputId = useId()
 const listId = useId()
-const text = ref(props.value)
+const inputEl = ref<HTMLInputElement | null>(null)
+
+function shownValue(value: string) {
+  return props.variant === 'phone' ? formatPhone(value) : value
+}
+
+const text = ref(shownValue(props.value))
 const editing = ref(false)
 
 watch(
-  () => props.value,
-  (value) => {
-    if (value !== text.value) text.value = value
+  () => [props.value, props.variant] as const,
+  () => {
+    const next = shownValue(props.value)
+    if (next !== text.value) text.value = next
   },
 )
 
@@ -66,12 +82,7 @@ watch(
   },
 )
 
-const appearance = computed<TextFieldState>(() => {
-  if (props.variant === 'search' && (props.state === 'error' || props.state === 'success')) {
-    return 'default'
-  }
-  return props.state
-})
+const appearance = computed<TextFieldState>(() => props.state)
 const disabled = computed(() => appearance.value === 'disabled')
 const invalid = computed(() => appearance.value === 'error')
 const suggesting = computed(
@@ -87,16 +98,23 @@ const matches = computed(() => {
   return props.options.filter((option) => option.toLowerCase().includes(query))
 })
 const inputPlaceholder = computed(() => {
-  if (props.placeholder) return props.placeholder
-  if (props.variant === 'search') return 'Search...'
-  return ''
+  if (props.variant === 'phone') {
+    if (disabled.value) return ''
+    return props.placeholder || phonePlaceholder
+  }
+  return props.placeholder
 })
 
 function onInput(event: Event) {
-  const next = (event.target as HTMLInputElement).value
+  const raw = (event.target as HTMLInputElement).value
+  const next = props.variant === 'phone' ? formatPhone(raw) : raw
   text.value = next
   editing.value = props.variant === 'typeAhead' && next.trim().length > 0
   emit('update:value', next)
+  if (props.variant === 'phone' && inputEl.value) {
+    const end = next.length
+    requestAnimationFrame(() => inputEl.value?.setSelectionRange(end, end))
+  }
 }
 
 function onFocus() {
@@ -121,15 +139,18 @@ function choose(option: string) {
   emit('select', option)
 }
 
-function submitSearch() {
-  emit('search', text.value)
-}
-
 function onKeydown(event: KeyboardEvent) {
-  if (props.variant === 'search' && event.key === 'Enter') {
-    event.preventDefault()
-    submitSearch()
+  if (props.variant !== 'phone' || disabled.value) return
+  if (event.metaKey || event.ctrlKey || event.altKey) return
+  const editingKey = ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Home', 'End']
+  if (editingKey.includes(event.key)) return
+  if (/^\d$/.test(event.key)) {
+    const field = event.target as HTMLInputElement
+    const selected = field.selectionStart !== field.selectionEnd
+    if (text.value.replace(/\D/g, '').length >= 10 && !selected) event.preventDefault()
+    return
   }
+  event.preventDefault()
 }
 </script>
 
@@ -147,8 +168,11 @@ function onKeydown(event: KeyboardEvent) {
       <div class="wf-field__control" :data-variant="variant" :data-state="appearance">
         <input
           :id="inputId"
+          ref="inputEl"
           class="wf-field__input"
-          type="text"
+          :type="variant === 'phone' ? 'tel' : 'text'"
+          :inputmode="variant === 'phone' ? 'numeric' : undefined"
+          :autocomplete="variant === 'phone' ? 'tel-national' : undefined"
           :value="text"
           :placeholder="inputPlaceholder"
           :disabled="disabled"
@@ -179,16 +203,6 @@ function onKeydown(event: KeyboardEvent) {
           data-kind="error"
           aria-hidden="true"
         />
-        <button
-          v-if="variant === 'search'"
-          class="wf-field__search"
-          type="button"
-          aria-label="Search"
-          :disabled="disabled"
-          @click="submitSearch"
-        >
-          <span class="mdi mdi-magnify" aria-hidden="true" />
-        </button>
       </div>
       <ul
         v-if="suggesting && matches.length"
@@ -257,11 +271,6 @@ function onKeydown(event: KeyboardEvent) {
   background: var(--color-surface-disabled);
 }
 
-.wf-field__control[data-variant='search'] {
-  overflow: hidden;
-  padding: 0;
-}
-
 .wf-field__input {
   background: transparent;
   border: 0;
@@ -283,6 +292,10 @@ function onKeydown(event: KeyboardEvent) {
   opacity: 1;
 }
 
+.wf-field__control[data-variant='phone'] .wf-field__input::placeholder {
+  color: var(--color-neutral-400);
+}
+
 .wf-field__control[data-state='disabled'] .wf-field__input {
   color: var(--color-text-disabled);
   -webkit-text-fill-color: var(--color-text-disabled);
@@ -294,10 +307,6 @@ function onKeydown(event: KeyboardEvent) {
 
 .wf-field__input:disabled {
   cursor: not-allowed;
-}
-
-.wf-field__control[data-variant='search'] .wf-field__input {
-  padding: 0 var(--space-12);
 }
 
 .wf-field__dots {
@@ -339,31 +348,6 @@ function onKeydown(event: KeyboardEvent) {
 
 .wf-field__status[data-kind='error'] {
   color: var(--color-text-body-primary);
-}
-
-.wf-field__search:disabled {
-  background: var(--color-surface-disabled);
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.wf-field__search {
-  align-items: center;
-  background: var(--color-text-action);
-  border: 0;
-  color: var(--color-neutral-white);
-  cursor: pointer;
-  display: inline-flex;
-  flex: 0 0 48px;
-  height: 100%;
-  justify-content: center;
-  padding: 0;
-  width: 48px;
-}
-
-.wf-field__search .mdi {
-  font-size: 20px;
-  line-height: 1;
 }
 
 .wf-field__menu {

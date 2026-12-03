@@ -18,21 +18,24 @@ const mode = instance.getEnum('state', {
   'search-empty': 'search',
   'search-value': 'search',
 })
-const variant = mode.indexOf('typeAhead') === 0 ? 'typeAhead' : mode === 'search' ? 'search' : 'default'
+const searching = mode === 'search'
+const variant = mode.indexOf('typeAhead') === 0 ? 'typeAhead' : 'default'
 const state =
   mode === 'typeAhead-success'
     ? 'success'
     : mode === 'typeAhead-error'
       ? 'error'
-      : mode === 'typeAhead' || mode === 'search'
+      : mode === 'typeAhead' || searching
         ? 'default'
         : mode
 
 export default {
-  example: figma.code`
+  example: searching
+    ? figma.code`<Search state="${state}" />`
+    : figma.code`
     <TextField variant="${variant}" state="${state}" :show-label="false" label="Label" />
   `,
-  imports: ['import TextField from "./TextField.vue"'],
+  imports: [searching ? 'import Search from "./Search.vue"' : 'import TextField from "./TextField.vue"'],
   id: 'text-field-input',
   metadata: { nestable: true },
 }

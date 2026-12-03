@@ -10,6 +10,7 @@ import Dropdown from './components/Dropdown.vue'
 import Logo from './components/Logo.vue'
 import Modal from './components/Modal.vue'
 import RadioGroup from './components/RadioGroup.vue'
+import Search from './components/Search.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -17,6 +18,7 @@ const brand = ref<BrandId>(defaultBrand)
 provide(activeBrandKey, brand)
 const project = ref('')
 const query = ref('')
+const phone = ref('')
 const trade = ref('')
 const filter = ref(false)
 const services = ref<string[]>([])
@@ -57,7 +59,8 @@ const review = ref(false)
         support
         support-label="Shown on the work order."
       />
-      <TextField v-model:value="query" label="Search" :show-label="false" variant="search" />
+      <TextField v-model:value="phone" label="Phone" variant="phone" />
+      <Search v-model:value="query" />
       <Dropdown
         v-model:value="trade"
         label="Trade"
