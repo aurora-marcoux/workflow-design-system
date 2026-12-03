@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
+export type SectionButtonState = 'default' | 'selected' | 'disabled'
+
 const props = withDefaults(
   defineProps<{
-    /** Shows the image slot above the label. */
+    /** Shows the image above the label. */
     image?: boolean
-    /** Draws the selected border and label color. */
-    selected?: boolean
-    /** Blocks the button. */
-    disabled?: boolean
-    /** Pins the selected hover border. */
-    hovered?: boolean
+    /** The image. Shown when image is on. */
+    src?: string
+    /** default is resting. selected is the choice. disabled blocks the button. */
+    state?: SectionButtonState
     /** Shows the line under the label. */
     supportingText?: boolean
     /** The button label. */
@@ -20,9 +20,8 @@ const props = withDefaults(
   }>(),
   {
     image: false,
-    selected: false,
-    disabled: false,
-    hovered: false,
+    src: '',
+    state: 'default',
     supportingText: true,
     label: 'Section Button Label',
     supportingLabel: 'Supporting text',
@@ -30,22 +29,22 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
-  'update:selected': [value: boolean]
+  'update:state': [value: SectionButtonState]
 }>()
 
-const chosen = ref(props.selected)
+const mode = ref(props.state)
 
 watch(
-  () => props.selected,
+  () => props.state,
   (value) => {
-    chosen.value = value
+    mode.value = value
   },
 )
 
 function toggle() {
-  if (props.disabled) return
-  chosen.value = !chosen.value
-  emit('update:selected', chosen.value)
+  if (mode.value === 'disabled') return
+  mode.value = mode.value === 'selected' ? 'default' : 'selected'
+  emit('update:state', mode.value)
 }
 </script>
 
@@ -53,16 +52,14 @@ function toggle() {
   <button
     class="wf-section"
     type="button"
-    :disabled="disabled"
+    :disabled="mode === 'disabled'"
     :data-image="image ? 'true' : 'false'"
-    :data-selected="chosen ? 'true' : 'false'"
-    :data-disabled="disabled ? 'true' : 'false'"
-    :data-hovered="hovered ? 'true' : 'false'"
-    :aria-pressed="chosen ? 'true' : 'false'"
+    :data-state="mode"
+    :aria-pressed="mode === 'selected' ? 'true' : 'false'"
     @click="toggle"
   >
     <span v-if="image" class="wf-section__media">
-      <slot />
+      <img v-if="src" :src="src" alt="" />
     </span>
     <span class="wf-section__copy">
       <span class="wf-section__label">{{ label }}</span>
@@ -93,16 +90,15 @@ function toggle() {
   gap: var(--space-16);
 }
 
-.wf-section[data-selected='true'][data-disabled='false'] {
+.wf-section[data-state='selected'] {
   box-shadow: inset 0 0 0 2px var(--color-border-action);
 }
 
-.wf-section[data-selected='true'][data-disabled='false'][data-hovered='true'],
-.wf-section[data-selected='true'][data-disabled='false']:hover {
+.wf-section[data-state='selected']:hover {
   box-shadow: inset 0 0 0 2px var(--color-border-focus);
 }
 
-.wf-section[data-disabled='true'] {
+.wf-section[data-state='disabled'] {
   background: var(--color-neutral-100);
   box-shadow: inset 0 0 0 1px var(--color-border-disabled);
   cursor: not-allowed;
@@ -126,9 +122,11 @@ function toggle() {
   width: 100%;
 }
 
-.wf-section__media > :slotted(img) {
-  max-height: 100%;
-  max-width: 100%;
+.wf-section__media img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
 }
 
 .wf-section__copy {
@@ -150,11 +148,11 @@ function toggle() {
   width: 100%;
 }
 
-.wf-section[data-selected='true'][data-disabled='false'] .wf-section__label {
+.wf-section[data-state='selected'] .wf-section__label {
   color: var(--color-text-action);
 }
 
-.wf-section[data-disabled='true'] .wf-section__label {
+.wf-section[data-state='disabled'] .wf-section__label {
   color: var(--color-text-disabled);
 }
 

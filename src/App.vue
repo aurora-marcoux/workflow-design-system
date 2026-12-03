@@ -20,7 +20,7 @@ provide(activeBrandKey, brand)
 const project = ref('')
 const query = ref('')
 const phone = ref('')
-const heatPump = ref(false)
+const heatPump = ref<'default' | 'selected' | 'disabled'>('default')
 const trade = ref('')
 const filter = ref(false)
 const services = ref<string[]>([])
@@ -62,7 +62,7 @@ const review = ref(false)
         support-label="Shown on the work order."
       />
       <TextField v-model:value="phone" label="Phone" variant="phone" />
-      <SectionButton v-model:selected="heatPump" label="Heat pump" supporting-label="North side" />
+      <SectionButton v-model:state="heatPump" label="Heat pump" supporting-label="North side" />
       <Search v-model:value="query" />
       <Dropdown
         v-model:value="trade"

@@ -11,15 +11,14 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'A section button. Clicking it selects and clears the choice. The image slot sits above the label, and supporting text sits under it.',
+          'A section button. Clicking it selects and clears the choice. Hovering a selected button deepens the border. An image sits above the label when image is on, and supporting text sits under the label.',
       },
     },
   },
   args: {
     image: false,
-    selected: false,
-    disabled: false,
-    hovered: false,
+    src: '',
+    state: 'default',
     supportingText: true,
     label: 'Section Button Label',
     supportingLabel: 'Supporting text',
@@ -27,19 +26,18 @@ const meta = preview.meta({
   argTypes: {
     image: {
       control: 'boolean',
-      description: 'Shows the image slot above the label.',
+      description: 'Shows the image above the label.',
     },
-    selected: {
-      control: 'boolean',
-      description: 'Draws the selected border and label color. Clicking the button toggles this.',
+    src: {
+      control: 'text',
+      description: 'The image. Shown when image is on.',
+      if: { arg: 'image', truthy: true },
     },
-    disabled: {
-      control: 'boolean',
-      description: 'Blocks the button.',
-    },
-    hovered: {
-      control: 'boolean',
-      description: 'Pins the selected hover border. A real hover does the same while the button is selected.',
+    state: {
+      control: 'inline-radio',
+      options: ['default', 'selected', 'disabled'],
+      description:
+        'default is resting. selected draws the action border and label. disabled blocks the button. Clicking toggles default and selected.',
     },
     supportingText: {
       control: 'boolean',

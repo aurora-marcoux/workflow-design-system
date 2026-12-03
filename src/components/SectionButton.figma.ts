@@ -8,7 +8,7 @@ const instance = figma.selectedInstance
 const image = instance.getBoolean('image?')
 const selected = instance.getBoolean('selected?')
 const disabled = instance.getBoolean('disabled?')
-const hovered = instance.getBoolean('hovered?')
+const state = disabled ? 'disabled' : selected ? 'selected' : 'default'
 const supportingText = instance.getBoolean('Supporting Text')
 const label = instance.findText('Section Button Label').textContent
 
@@ -16,9 +16,7 @@ export default {
   example: figma.code`
     <SectionButton
       :image="${image}"
-      :selected="${selected}"
-      :disabled="${disabled}"
-      :hovered="${hovered}"
+      state="${state}"
       :supporting-text="${supportingText}"
       label="${label}"
       supporting-label="Supporting text"
