@@ -156,7 +156,8 @@ function toggle() {
   color: var(--color-text-action);
 }
 
-.wf-section[data-state='disabled'] .wf-section__label {
+.wf-section[data-state='disabled'] .wf-section__label,
+.wf-section[data-state='disabled'] .wf-section__support {
   color: var(--color-text-disabled);
 }
 
