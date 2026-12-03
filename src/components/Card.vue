@@ -83,7 +83,7 @@ function formatValue(value: unknown) {
 </script>
 
 <template>
-  <section class="wf-card">
+  <section class="wf-card" :data-open="!showTitle || open ? 'true' : 'false'">
     <h2 v-if="showTitle" class="wf-card__title wf-h6">
       <button
         class="wf-card__toggle"
@@ -98,19 +98,21 @@ function formatValue(value: unknown) {
         </span>
       </button>
     </h2>
-    <div v-show="!showTitle || open" :id="bodyId" class="wf-card__body">
-      <slot>
-        <div v-if="view.kind === 'placeholder'" class="wf-card__placeholder">Replace me</div>
-        <div v-else-if="view.kind === 'html'" class="wf-card__content" v-html="view.html" />
-        <p v-else-if="view.kind === 'text'" class="wf-card__text">{{ view.text }}</p>
-        <div v-else-if="objectHtml" class="wf-card__content" v-html="objectHtml" />
-        <dl v-else class="wf-card__object">
-          <div v-for="row in objectRows" :key="row.key" class="wf-card__row">
-            <dt>{{ row.key }}</dt>
-            <dd>{{ row.value }}</dd>
-          </div>
-        </dl>
-      </slot>
+    <div :id="bodyId" class="wf-card__body" :data-open="!showTitle || open ? 'true' : 'false'">
+      <div class="wf-card__clip">
+        <slot>
+          <div v-if="view.kind === 'placeholder'" class="wf-card__placeholder">Replace me</div>
+          <div v-else-if="view.kind === 'html'" class="wf-card__content" v-html="view.html" />
+          <p v-else-if="view.kind === 'text'" class="wf-card__text">{{ view.text }}</p>
+          <div v-else-if="objectHtml" class="wf-card__content" v-html="objectHtml" />
+          <dl v-else class="wf-card__object">
+            <div v-for="row in objectRows" :key="row.key" class="wf-card__row">
+              <dt>{{ row.key }}</dt>
+              <dd>{{ row.value }}</dd>
+            </div>
+          </dl>
+        </slot>
+      </div>
     </div>
   </section>
 </template>
@@ -126,6 +128,10 @@ function formatValue(value: unknown) {
   max-width: 100%;
   padding: var(--space-16);
   width: fit-content;
+}
+
+.wf-card[data-open='false'] {
+  gap: 0;
 }
 
 .wf-card__title {
@@ -172,6 +178,21 @@ function formatValue(value: unknown) {
 
 .wf-card__chevron img {
   display: block;
+}
+
+.wf-card__body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.wf-card__body[data-open='false'] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.wf-card__clip {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .wf-card__placeholder {

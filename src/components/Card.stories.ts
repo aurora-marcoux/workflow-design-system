@@ -11,7 +11,7 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'A card with a title and a slot for any content. The title opens and closes the content, and the chevron points up when it is open and down when it is closed. Replace me is the empty slot. Paste HTML, text, or a JSON object into content to replace it.',
+          'A card with a title and a slot for any content. The title opens and closes the content, and the chevron points up when it is open and down when it is closed. Closing it keeps the card as wide as its content. Replace me is the empty slot. Paste HTML, text, or a JSON object into content to replace it.',
       },
     },
   },
@@ -46,13 +46,17 @@ const meta = preview.meta({
 export const Default = meta.story({
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: 'My system' })
+    const card = trigger.closest('.wf-card')
+    if (!card) throw new Error('Card root is missing')
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const marker = canvas.getByText('Replace me')
     await expect(marker).toBeVisible()
     await expect(marker).toHaveStyle({ backgroundColor: 'rgb(255, 212, 250)' })
+    const openWidth = card.getBoundingClientRect().width
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(canvas.getByText('Replace me')).not.toBeVisible()
+    await expect(card.getBoundingClientRect().width).toBe(openWidth)
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(canvas.getByText('Replace me')).toBeVisible()

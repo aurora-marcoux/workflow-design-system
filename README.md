@@ -26,7 +26,7 @@ Storybook serves the catalog. `npm run dev` serves a small page with the same br
 - Primitive, alias, and mapped color tokens for every brand
 - Type ramp, spacing, radius, and shadows
 - Button, with size, variant, icon, and state
-- Card, with a title that opens and closes its content, and a slot for anything inside
+- Card, with a title that opens and closes its content while keeping the content's width, and a slot for anything inside
 - Dropdown, with a label, open menu, selected value, and disabled state
 - Label display, with the required asterisk and optional support text
 - Logo, which follows the active brand. Every brand mode has artwork.
