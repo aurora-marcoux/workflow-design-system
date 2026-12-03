@@ -11,7 +11,7 @@ const meta = preview.meta({
     docs: {
       description: {
         component:
-          'A card with a title and a slot for any content. Replace me is the empty slot. Paste HTML, text, or a JSON object into content to replace it.',
+          'A card with a title and a slot for any content. The title opens and closes the content, and the chevron points up when it is open and down when it is closed. Replace me is the empty slot. Paste HTML, text, or a JSON object into content to replace it.',
       },
     },
   },
@@ -23,7 +23,8 @@ const meta = preview.meta({
   argTypes: {
     showTitle: {
       control: 'boolean',
-      description: 'Shows the title row. Turn it off to hide the heading and chevron.',
+      description:
+        'Shows the title row. With a title, that row opens and closes the content. Turn it off to show the content with no heading.',
     },
     title: {
       control: 'text',
@@ -43,10 +44,18 @@ const meta = preview.meta({
 })
 
 export const Default = meta.story({
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { name: 'My system' })).toBeVisible()
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'My system' })
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const marker = canvas.getByText('Replace me')
     await expect(marker).toBeVisible()
     await expect(marker).toHaveStyle({ backgroundColor: 'rgb(255, 212, 250)' })
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(canvas.getByText('Replace me')).not.toBeVisible()
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(canvas.getByText('Replace me')).toBeVisible()
+    trigger.blur()
   },
 })

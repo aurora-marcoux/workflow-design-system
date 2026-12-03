@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, useId } from 'vue'
 import chevron from '../assets/icons/chevron-right.svg'
 
 const props = withDefaults(
@@ -27,7 +27,13 @@ type ContentView =
   | { kind: 'text'; text: string }
   | { kind: 'object'; value: Record<string, unknown> | unknown[] }
 
+const open = ref(true)
+const bodyId = useId()
 const view = computed(() => readContent(props.content))
+
+function toggle() {
+  open.value = !open.value
+}
 const objectHtml = computed(() => htmlFromObject(view.value))
 const objectRows = computed(() => rowsFromObject(view.value, objectHtml.value))
 
@@ -78,13 +84,21 @@ function formatValue(value: unknown) {
 
 <template>
   <section class="wf-card">
-    <div v-if="showTitle" class="wf-card__head">
-      <h2 class="wf-card__title wf-h6">{{ title }}</h2>
-      <span class="wf-card__chevron" aria-hidden="true">
-        <img :src="chevron" alt="" />
-      </span>
-    </div>
-    <div class="wf-card__body">
+    <h2 v-if="showTitle" class="wf-card__title wf-h6">
+      <button
+        class="wf-card__toggle"
+        type="button"
+        :aria-expanded="open ? 'true' : 'false'"
+        :aria-controls="bodyId"
+        @click="toggle"
+      >
+        <span class="wf-card__label">{{ title }}</span>
+        <span class="wf-card__chevron" :data-open="open ? 'true' : 'false'" aria-hidden="true">
+          <img :src="chevron" alt="" />
+        </span>
+      </button>
+    </h2>
+    <div v-show="!showTitle || open" :id="bodyId" class="wf-card__body">
       <slot>
         <div v-if="view.kind === 'placeholder'" class="wf-card__placeholder">Replace me</div>
         <div v-else-if="view.kind === 'html'" class="wf-card__content" v-html="view.html" />
@@ -114,21 +128,45 @@ function formatValue(value: unknown) {
   width: fit-content;
 }
 
-.wf-card__head {
-  align-items: center;
-  display: flex;
-  gap: var(--space-16);
+.wf-card__title {
+  margin: 0;
   width: 100%;
 }
 
-.wf-card__title {
+.wf-card__toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--space-16);
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.wf-card__toggle:focus {
+  outline: none;
+}
+
+.wf-card__toggle:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.wf-card__label {
   flex: 1 1 auto;
-  margin: 0;
   min-width: 0;
 }
 
 .wf-card__chevron {
   flex: 0 0 auto;
+  transform: rotate(90deg);
+}
+
+.wf-card__chevron[data-open='true'] {
   transform: rotate(-90deg);
 }
 
