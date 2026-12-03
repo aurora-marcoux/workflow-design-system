@@ -15,6 +15,7 @@ import Search from './components/Search.vue'
 import SectionButton from './components/SectionButton.vue'
 import Tabs from './components/Tabs.vue'
 import Toast from './components/Toast.vue'
+import Toggle from './components/Toggle.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -29,6 +30,7 @@ const phone = ref('')
 const heatPump = ref<'default' | 'selected' | 'disabled'>('default')
 const trade = ref('')
 const filter = ref(false)
+const alerts = ref(false)
 const services = ref<string[]>([])
 const visit = ref('')
 const details = ref(false)
@@ -99,6 +101,7 @@ const tab = ref(0)
         :options="['HVAC', 'Plumbing', 'Electrical']"
       />
       <Checkbox v-model:checked="filter" label="Include filter replacement" />
+      <Toggle v-model:checked="alerts" label="Email alerts" />
       <RadioGroup
         v-model:value="visit"
         label="Visit window"
