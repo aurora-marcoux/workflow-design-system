@@ -41,8 +41,9 @@ Storybook serves the catalog. `npm run build` writes that same catalog into `dis
 - Radio group, a label with a list of radio buttons under it
 - Search, a field with a button that submits the text
 - Section button, a choice with an optional image slot and supporting text
+- Tabs, a rail of labels. One is selected. The count chooses how many tabs are in the rail.
 - Text field, including the labeled field, focus, error, disabled, type-ahead, confirmed, phone number, and a symbol on the leading or trailing side
 
 ## Code Connect
 
-Templates live next to the components: `Button.figma.ts`, `Card.figma.ts`, `Checkbox.figma.ts`, `CheckboxGroup.figma.ts`, `Drawer.figma.ts`, `Header.figma.ts`, `Label.figma.ts`, `LabelDisplay.figma.ts`, `Modal.figma.ts`, `QuantityStepper.figma.ts`, `Radio.figma.ts`, `RadioGroup.figma.ts`, `SectionButton.figma.ts`, `SymbolTextField.figma.ts`, `SymbolField.figma.ts`, `TextField.figma.ts`, `TextFieldPhone.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.
+Templates live next to the components: `Button.figma.ts`, `Card.figma.ts`, `Checkbox.figma.ts`, `CheckboxGroup.figma.ts`, `Drawer.figma.ts`, `Header.figma.ts`, `Label.figma.ts`, `LabelDisplay.figma.ts`, `Modal.figma.ts`, `QuantityStepper.figma.ts`, `Radio.figma.ts`, `RadioGroup.figma.ts`, `SectionButton.figma.ts`, `Tabs.figma.ts`, `SymbolTextField.figma.ts`, `SymbolField.figma.ts`, `TextField.figma.ts`, `TextFieldPhone.figma.ts`, and `Logo.figma.ts`. They map the catalog props back out when a component is published to a team library on a plan that includes Code Connect.

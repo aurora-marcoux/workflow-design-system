@@ -13,6 +13,7 @@ import QuantityStepper from './components/QuantityStepper.vue'
 import RadioGroup from './components/RadioGroup.vue'
 import Search from './components/Search.vue'
 import SectionButton from './components/SectionButton.vue'
+import Tabs from './components/Tabs.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -31,6 +32,7 @@ const services = ref<string[]>([])
 const visit = ref('')
 const details = ref(false)
 const review = ref(false)
+const tab = ref(0)
 </script>
 
 <template>
@@ -60,6 +62,7 @@ const review = ref(false)
       <Button variant="secondary" icon="none" @click="review = true">Review order</Button>
     </section>
     <section class="app__fields">
+      <Tabs v-model:value="tab" :count="3" />
       <QuantityStepper v-model:value="quantity" />
       <TextField
         v-model:value="project"
