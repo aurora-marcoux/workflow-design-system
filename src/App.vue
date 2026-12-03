@@ -7,8 +7,10 @@ import Checkbox from './components/Checkbox.vue'
 import CheckboxGroup from './components/CheckboxGroup.vue'
 import Drawer from './components/Drawer.vue'
 import Dropdown from './components/Dropdown.vue'
-import Logo from './components/Logo.vue'
+import Header from './components/Header.vue'
 import Modal from './components/Modal.vue'
+import QuantityStepper from './components/QuantityStepper.vue'
+import SymbolTextField from './components/SymbolTextField.vue'
 import RadioGroup from './components/RadioGroup.vue'
 import Search from './components/Search.vue'
 import SectionButton from './components/SectionButton.vue'
@@ -17,6 +19,9 @@ import { brands, defaultBrand, type BrandId } from './modes'
 
 const brand = ref<BrandId>(defaultBrand)
 provide(activeBrandKey, brand)
+const amount = ref('')
+const rate = ref('')
+const quantity = ref(0)
 const project = ref('')
 const query = ref('')
 const phone = ref('')
@@ -31,8 +36,9 @@ const review = ref(false)
 
 <template>
   <div class="app" :data-brand="brand">
+    <Header />
+    <div class="app__body">
     <header class="app__header">
-      <Logo />
       <p class="wf-body-sm wf-body-secondary">Workflow Design System</p>
       <h1 class="wf-h3">Twelve brand modes, one component set.</h1>
       <p class="wf-body-lg wf-body-secondary">
@@ -55,6 +61,9 @@ const review = ref(false)
       <Button variant="secondary" icon="none" @click="review = true">Review order</Button>
     </section>
     <section class="app__fields">
+      <SymbolTextField v-model:value="amount" label="Amount" />
+      <SymbolTextField v-model:value="rate" variant="percentage" label="Rate" />
+      <QuantityStepper v-model:value="quantity" />
       <TextField
         v-model:value="project"
         label="Project name"
@@ -104,6 +113,7 @@ const review = ref(false)
         <p class="app__note">Two-stage heat pump on the north side. Filter size 20 by 25.</p>
       </Card>
     </section>
+    </div>
   </div>
 </template>
 
@@ -112,6 +122,8 @@ const review = ref(false)
   background: var(--color-surface-page);
   color: var(--color-text-body-primary);
   min-height: 100vh;
+}
+.app__body {
   padding: var(--space-40) var(--space-24);
 }
 .app__header {
