@@ -3,12 +3,13 @@ import { computed, ref, useId, watch } from 'vue'
 import '@mdi/font/css/materialdesignicons.css'
 import Label from './Label.vue'
 
-export type TextFieldVariant = 'default' | 'typeAhead' | 'phone'
+export type TextFieldVariant = 'default' | 'typeAhead' | 'phone' | 'symbol'
 export type TextFieldState = 'default' | 'focused' | 'error' | 'disabled' | 'success'
+export type TextFieldSymbolPosition = 'leading' | 'trailing'
 
 const props = withDefaults(
   defineProps<{
-    /** The kind of field. typeAhead suggests while typing. phone accepts a 10-digit number. */
+    /** The kind of field. typeAhead suggests while typing. phone accepts a 10-digit number. symbol places a character on one side of the field. */
     variant?: TextFieldVariant
     state?: TextFieldState
     /** Text in the field. */
@@ -16,6 +17,10 @@ const props = withDefaults(
     placeholder?: string
     /** Suggestions offered while typing in a typeAhead field. */
     options?: string[]
+    /** Character shown beside a symbol field, such as $ or %. */
+    symbol?: string
+    /** Which side of a symbol field the character sits on. */
+    symbolPosition?: TextFieldSymbolPosition
     /** Shows the label above the field. */
     showLabel?: boolean
     label?: string
@@ -31,6 +36,8 @@ const props = withDefaults(
     value: '',
     placeholder: '',
     options: () => ['Value 1', 'Value 2'],
+    symbol: '$',
+    symbolPosition: 'leading',
     showLabel: true,
     label: 'Label',
     required: true,
@@ -84,6 +91,7 @@ watch(
 
 const appearance = computed<TextFieldState>(() => props.state)
 const disabled = computed(() => appearance.value === 'disabled')
+const symbolField = computed(() => props.variant === 'symbol')
 const invalid = computed(() => appearance.value === 'error')
 const suggesting = computed(
   () =>
@@ -165,44 +173,53 @@ function onKeydown(event: KeyboardEvent) {
       :support-label="supportLabel"
     />
     <div class="wf-field__box">
-      <div class="wf-field__control" :data-variant="variant" :data-state="appearance">
-        <input
-          :id="inputId"
-          ref="inputEl"
-          class="wf-field__input"
-          :type="variant === 'phone' ? 'tel' : 'text'"
-          :inputmode="variant === 'phone' ? 'numeric' : undefined"
-          :autocomplete="variant === 'phone' ? 'tel-national' : undefined"
-          :value="text"
-          :placeholder="inputPlaceholder"
-          :disabled="disabled"
-          :required="required && showLabel"
-          :aria-invalid="invalid || undefined"
-          :aria-label="showLabel ? undefined : label"
-          :role="variant === 'typeAhead' ? 'combobox' : undefined"
-          :aria-expanded="variant === 'typeAhead' ? (suggesting ? 'true' : 'false') : undefined"
-          :aria-controls="suggesting ? listId : undefined"
-          :aria-autocomplete="variant === 'typeAhead' ? 'list' : undefined"
-          @input="onInput"
-          @focus="onFocus"
-          @blur="onBlur"
-          @keydown="onKeydown"
-        />
-        <span v-if="suggesting" class="wf-field__dots" role="status" aria-label="Loading">
-          <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
-        </span>
-        <span
-          v-else-if="appearance === 'success'"
-          class="wf-field__status mdi mdi-check"
-          data-kind="success"
-          aria-hidden="true"
-        />
-        <span
-          v-else-if="state === 'error' && variant === 'typeAhead'"
-          class="wf-field__status mdi mdi-close"
-          data-kind="error"
-          aria-hidden="true"
-        />
+      <div
+        class="wf-field__control"
+        :data-variant="variant"
+        :data-state="appearance"
+        :data-symbol="symbolField ? symbolPosition : undefined"
+      >
+        <span v-if="symbolField && symbolPosition === 'leading'" class="wf-field__symbol">{{ symbol }}</span>
+        <div class="wf-field__entry">
+          <input
+            :id="inputId"
+            ref="inputEl"
+            class="wf-field__input"
+            :type="variant === 'phone' ? 'tel' : 'text'"
+            :inputmode="variant === 'phone' ? 'numeric' : undefined"
+            :autocomplete="variant === 'phone' ? 'tel-national' : undefined"
+            :value="text"
+            :placeholder="inputPlaceholder"
+            :disabled="disabled"
+            :required="required && showLabel"
+            :aria-invalid="invalid || undefined"
+            :aria-label="showLabel ? undefined : label"
+            :role="variant === 'typeAhead' ? 'combobox' : undefined"
+            :aria-expanded="variant === 'typeAhead' ? (suggesting ? 'true' : 'false') : undefined"
+            :aria-controls="suggesting ? listId : undefined"
+            :aria-autocomplete="variant === 'typeAhead' ? 'list' : undefined"
+            @input="onInput"
+            @focus="onFocus"
+            @blur="onBlur"
+            @keydown="onKeydown"
+          />
+          <span v-if="suggesting" class="wf-field__dots" role="status" aria-label="Loading">
+            <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
+          </span>
+          <span
+            v-else-if="appearance === 'success'"
+            class="wf-field__status mdi mdi-check"
+            data-kind="success"
+            aria-hidden="true"
+          />
+          <span
+            v-else-if="state === 'error' && variant === 'typeAhead'"
+            class="wf-field__status mdi mdi-close"
+            data-kind="error"
+            aria-hidden="true"
+          />
+        </div>
+        <span v-if="symbolField && symbolPosition === 'trailing'" class="wf-field__symbol">{{ symbol }}</span>
       </div>
       <ul
         v-if="suggesting && matches.length"
@@ -294,6 +311,89 @@ function onKeydown(event: KeyboardEvent) {
 
 .wf-field__control[data-variant='phone'] .wf-field__input::placeholder {
   color: var(--color-neutral-400);
+}
+
+.wf-field__entry {
+  display: contents;
+}
+
+.wf-field__symbol {
+  align-items: center;
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-border-primary);
+  box-sizing: border-box;
+  color: var(--color-text-body-secondary);
+  display: flex;
+  flex: 0 0 auto;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-lg);
+  font-weight: var(--font-weight-bold);
+  height: 48px;
+  letter-spacing: var(--letter-spacing-body);
+  line-height: var(--line-height-body-lg);
+  padding: 0 var(--space-12);
+}
+
+.wf-field__control[data-variant='symbol'],
+.wf-field__control[data-variant='symbol'][data-state='focused'],
+.wf-field__control[data-variant='symbol'][data-state='error'],
+.wf-field__control[data-variant='symbol'][data-state='success'],
+.wf-field__control[data-variant='symbol'][data-state='disabled'],
+.wf-field__control[data-variant='symbol'][data-state='default']:focus-within {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.wf-field__control[data-variant='symbol'] .wf-field__entry {
+  align-items: center;
+  background: var(--color-neutral-white);
+  border: 1px solid var(--color-border-primary);
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  height: 48px;
+  min-width: 0;
+  padding: 0 var(--space-12);
+}
+
+.wf-field__control[data-variant='symbol'][data-symbol='leading'] .wf-field__symbol {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  border-right-width: 0;
+}
+
+.wf-field__control[data-variant='symbol'][data-symbol='leading'] .wf-field__entry {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.wf-field__control[data-variant='symbol'][data-symbol='trailing'] .wf-field__entry {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.wf-field__control[data-variant='symbol'][data-symbol='trailing'] .wf-field__symbol {
+  border-left-width: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.wf-field__control[data-variant='symbol'][data-state='focused'] .wf-field__entry,
+.wf-field__control[data-variant='symbol'][data-state='default']:focus-within .wf-field__entry {
+  border-color: var(--color-border-focus);
+  border-width: 2px;
+}
+
+.wf-field__control[data-variant='symbol'][data-state='error'] .wf-field__entry {
+  border-color: var(--color-border-error);
+  border-width: 2px;
+}
+
+.wf-field__control[data-variant='symbol'][data-state='success'] .wf-field__entry {
+  border-color: var(--color-border-success);
+  border-width: 2px;
+}
+
+.wf-field__control[data-variant='symbol'][data-state='disabled'] .wf-field__entry {
+  background: var(--color-surface-disabled);
 }
 
 .wf-field__control[data-state='disabled'] .wf-field__input {

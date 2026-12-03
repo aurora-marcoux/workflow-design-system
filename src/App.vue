@@ -10,10 +10,12 @@ import Dropdown from './components/Dropdown.vue'
 import Header from './components/Header.vue'
 import Modal from './components/Modal.vue'
 import QuantityStepper from './components/QuantityStepper.vue'
-import SymbolTextField from './components/SymbolTextField.vue'
 import RadioGroup from './components/RadioGroup.vue'
 import Search from './components/Search.vue'
 import SectionButton from './components/SectionButton.vue'
+import Tabs from './components/Tabs.vue'
+import Toast from './components/Toast.vue'
+import Toggle from './components/Toggle.vue'
 import TextField from './components/TextField.vue'
 import { brands, defaultBrand, type BrandId } from './modes'
 
@@ -28,10 +30,12 @@ const phone = ref('')
 const heatPump = ref<'default' | 'selected' | 'disabled'>('default')
 const trade = ref('')
 const filter = ref(false)
+const alerts = ref(false)
 const services = ref<string[]>([])
 const visit = ref('')
 const details = ref(false)
 const review = ref(false)
+const tab = ref(0)
 </script>
 
 <template>
@@ -61,8 +65,10 @@ const review = ref(false)
       <Button variant="secondary" icon="none" @click="review = true">Review order</Button>
     </section>
     <section class="app__fields">
-      <SymbolTextField v-model:value="amount" label="Amount" />
-      <SymbolTextField v-model:value="rate" variant="percentage" label="Rate" />
+      <Tabs v-model:value="tab" :count="3" />
+      <Toast />
+      <Toast variant="error" />
+      <Toast variant="info" />
       <QuantityStepper v-model:value="quantity" />
       <TextField
         v-model:value="project"
@@ -71,6 +77,20 @@ const review = ref(false)
         support-label="Shown on the work order."
       />
       <TextField v-model:value="phone" label="Phone" variant="phone" />
+      <TextField
+        v-model:value="amount"
+        label="Amount"
+        variant="symbol"
+        symbol="$"
+        symbol-position="leading"
+      />
+      <TextField
+        v-model:value="rate"
+        label="Rate"
+        variant="symbol"
+        symbol="%"
+        symbol-position="trailing"
+      />
       <SectionButton v-model:state="heatPump" label="Heat pump" supporting-label="North side" />
       <Search v-model:value="query" />
       <Dropdown
@@ -81,6 +101,7 @@ const review = ref(false)
         :options="['HVAC', 'Plumbing', 'Electrical']"
       />
       <Checkbox v-model:checked="filter" label="Include filter replacement" />
+      <Toggle v-model:checked="alerts" label="Email alerts" />
       <RadioGroup
         v-model:value="visit"
         label="Visit window"
