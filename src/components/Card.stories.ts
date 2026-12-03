@@ -7,42 +7,46 @@ const meta = preview.meta({
   component: Card,
   tags: ['autodocs'],
   parameters: {
+    controls: { sort: 'none' },
     docs: {
       description: {
-        component: 'A card with a title and a slot for any content.',
+        component:
+          'A card with a title and a slot for any content. Replace me is the empty slot. Paste HTML, text, or a JSON object into content to replace it.',
       },
     },
   },
   args: {
+    showTitle: true,
     title: 'My system',
+    content: 'Replace me',
   },
   argTypes: {
+    showTitle: {
+      control: 'boolean',
+      description: 'Shows the title row. Turn it off to hide the heading and chevron.',
+    },
     title: {
       control: 'text',
-      description: 'The heading on the card.',
+      description: 'The heading on the card. Shown when showTitle is on.',
+      if: { arg: 'showTitle', truthy: true },
+    },
+    content: {
+      control: 'text',
+      description:
+        'What fills the card. Replace me is the empty slot. Paste HTML, plain text, or a JSON object to replace it.',
     },
     default: {
       control: false,
-      description: 'Content inside the card.',
       table: { disable: true },
     },
   },
-  render: (args) => ({
-    components: { Card },
-    setup: () => ({ args }),
-    template: `
-      <Card :title="args.title">
-        <p class="wf-body-lg" style="margin:0;width:482px">
-          Two-stage heat pump on the north side. Filter size 20 by 25.
-        </p>
-      </Card>
-    `,
-  }),
 })
 
 export const Default = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'My system' })).toBeVisible()
-    await expect(canvas.getByText('Two-stage heat pump on the north side. Filter size 20 by 25.')).toBeVisible()
+    const marker = canvas.getByText('Replace me')
+    await expect(marker).toBeVisible()
+    await expect(marker).toHaveStyle({ backgroundColor: 'rgb(255, 212, 250)' })
   },
 })
