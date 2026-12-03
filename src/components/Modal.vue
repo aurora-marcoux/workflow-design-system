@@ -80,6 +80,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <div class="wf-modal-frame">
   <div ref="root" class="wf-modal-root" :data-open="shown ? 'true' : 'false'">
     <div class="wf-modal__backdrop" @click="close" />
     <div
@@ -108,9 +109,27 @@ onBeforeUnmount(() => {
       </div>
     </div>
   </div>
+  </div>
 </template>
 
+<style>
+/* The docs preview clips a fixed modal. Hold this one inside a tall frame.
+   These selectors outrank the scoped position and height rules. */
+.docs-story .wf-modal-frame.wf-modal-frame {
+  height: 640px;
+}
+
+.docs-story .wf-modal-root.wf-modal-root {
+  position: absolute;
+}
+</style>
+
 <style scoped>
+.wf-modal-frame {
+  height: 100%;
+  position: relative;
+}
+
 .wf-modal-root {
   align-items: center;
   display: flex;
