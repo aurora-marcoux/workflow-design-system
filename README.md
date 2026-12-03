@@ -17,7 +17,7 @@ npm install
 npm run storybook
 ```
 
-Storybook serves the catalog. `npm run dev` serves a small page with the same brand switch, useful for checking a component outside Storybook.
+Storybook serves the catalog. `npm run build` writes that same catalog into `dist`. `npm run dev` serves a small page with the same brand switch, useful for checking a component outside Storybook.
 
 `npm run tokens` regenerates `src/styles/tokens.css` and `src/modes.ts` from `scripts/build-tokens.mjs`.
 
