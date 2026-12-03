@@ -30,7 +30,7 @@ const state =
 
 export default {
   example: figma.code`
-    <TextField variant="${variant}" state="${state}" :show-label="false" label="Label display" />
+    <TextField variant="${variant}" state="${state}" :show-label="false" label="Label" />
   `,
   imports: ['import TextField from "./TextField.vue"'],
   id: 'text-field-input',

@@ -25,7 +25,7 @@ const meta = preview.meta({
     value: '',
     options: ['Value 1', 'Value 2', 'Value 3', 'Value 4', 'Value 5'],
     showLabel: true,
-    label: 'Label display',
+    label: 'Label',
     required: true,
     support: false,
     supportLabel: 'Support text here',
@@ -69,7 +69,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: /Label display/ })
+    const trigger = canvas.getByRole('button', { name: /Label/ })
     await expect(trigger).toHaveTextContent('Select...')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(canvas.queryByRole('listbox')).toBeNull()

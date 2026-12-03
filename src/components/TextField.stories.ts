@@ -20,7 +20,7 @@ const meta = preview.meta({
     placeholder: '',
     options: ['Value 1', 'Value 2'],
     showLabel: true,
-    label: 'Label display',
+    label: 'Label',
     required: true,
     support: false,
     supportLabel: 'Support text here',
@@ -70,7 +70,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ canvas, userEvent }) => {
-    const field = canvas.getByRole('textbox', { name: 'Label display' })
+    const field = canvas.getByRole('textbox', { name: 'Label' })
     await userEvent.click(field)
     await userEvent.type(field, 'Hello')
     await expect(field).toHaveValue('Hello')
@@ -82,7 +82,7 @@ export const Default = meta.story({
 export const TypeAhead = meta.story({
   args: { variant: 'typeAhead' },
   play: async ({ args, canvas, userEvent }) => {
-    const field = canvas.getByRole('combobox', { name: 'Label display' })
+    const field = canvas.getByRole('combobox', { name: 'Label' })
     await expect(canvas.queryByRole('listbox')).toBeNull()
     await userEvent.click(field)
     await userEvent.type(field, 'Val')

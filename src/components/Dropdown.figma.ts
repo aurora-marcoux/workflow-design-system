@@ -14,7 +14,7 @@ export default {
   example: figma.code`
     <Dropdown
       :show-label="${showLabel}"
-      label="Label display"
+      label="Label"
       required
     />
   `,

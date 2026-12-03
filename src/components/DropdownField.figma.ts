@@ -20,7 +20,7 @@ export default {
       state="${state}"
       value="${value}"
       :show-label="false"
-      label="Label display"
+      label="Label"
     />
   `,
   imports: ['import Dropdown from "./Dropdown.vue"'],

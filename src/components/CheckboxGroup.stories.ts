@@ -19,7 +19,7 @@ const meta = preview.meta({
   },
   args: {
     showLabel: true,
-    label: 'Label display',
+    label: 'Label',
     required: true,
     support: false,
     supportLabel: 'Support text here',
@@ -74,7 +74,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    await expect(canvas.getByRole('group', { name: /Label display/ })).toBeVisible()
+    await expect(canvas.getByRole('group', { name: /Label/ })).toBeVisible()
     await expect(canvas.getByText('*')).toBeVisible()
     await expect(canvas.queryByText('Support text here')).toBeNull()
     const boxes = () => canvas.getAllByRole('checkbox', { name: 'Text' })

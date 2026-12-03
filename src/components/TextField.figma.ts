@@ -27,7 +27,7 @@ export default {
       variant="${variant}"
       state="${state}"
       :show-label="${showLabel}"
-      label="Label display"
+      label="Label"
       required
     />
   `,

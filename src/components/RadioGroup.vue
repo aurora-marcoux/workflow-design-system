@@ -26,7 +26,7 @@ const props = withDefaults(
   }>(),
   {
     showLabel: true,
-    label: 'Label display',
+    label: 'Label',
     required: true,
     support: false,
     supportLabel: 'Support text here',

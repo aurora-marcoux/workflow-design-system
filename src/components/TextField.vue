@@ -32,7 +32,7 @@ const props = withDefaults(
     placeholder: '',
     options: () => ['Value 1', 'Value 2'],
     showLabel: true,
-    label: 'Label display',
+    label: 'Label',
     required: true,
     support: false,
     supportLabel: 'Support text here',

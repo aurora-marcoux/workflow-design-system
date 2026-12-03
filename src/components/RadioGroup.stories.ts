@@ -20,7 +20,7 @@ const meta = preview.meta({
   },
   args: {
     showLabel: true,
-    label: 'Label display',
+    label: 'Label',
     required: true,
     support: false,
     supportLabel: 'Support text here',
@@ -75,7 +75,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    const group = canvas.getByRole('radiogroup', { name: /Label display/ })
+    const group = canvas.getByRole('radiogroup', { name: /Label/ })
     await expect(canvas.getByText('*')).toBeVisible()
     await expect(canvas.queryByText('Support text here')).toBeNull()
     const radios = () => canvas.getAllByRole('radio', { name: 'Text' })
