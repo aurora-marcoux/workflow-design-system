@@ -5,7 +5,7 @@ import TextField from './TextField.vue'
 
 const states = ['default', 'focused', 'error', 'disabled', 'success'] as const
 
-const labelDisplay = { category: 'labelDisplay' }
+const labelControls = { category: 'label' }
 
 const meta = preview.meta({
   component: TextField,
@@ -50,20 +50,20 @@ const meta = preview.meta({
     showLabel: {
       control: 'boolean',
       description: 'Shows the label above the field.',
-      table: labelDisplay,
+      table: labelControls,
     },
-    label: { control: 'text', table: labelDisplay },
-    required: { control: 'boolean', table: labelDisplay },
+    label: { control: 'text', table: labelControls },
+    required: { control: 'boolean', table: labelControls },
     support: {
       control: 'boolean',
       description: 'Shows the support line under the label.',
-      table: labelDisplay,
+      table: labelControls,
     },
     supportLabel: {
       control: 'text',
       description: 'Copy for the support line. Shown when support is on.',
       if: { arg: 'support', truthy: true },
-      table: labelDisplay,
+      table: labelControls,
     },
   },
 })

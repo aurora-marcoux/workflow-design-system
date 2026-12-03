@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-import LabelDisplay from './LabelDisplay.vue'
+import Label from './Label.vue'
 import Radio from './Radio.vue'
 
 export type RadioGroupOption = {
@@ -82,7 +82,7 @@ onBeforeUnmount(() => root.value?.removeEventListener('wf-restore', restore))
     :aria-label="showLabel ? undefined : label"
     :aria-required="required ? 'true' : undefined"
   >
-    <LabelDisplay
+    <Label
       v-if="showLabel"
       :id="labelId"
       :label="label"

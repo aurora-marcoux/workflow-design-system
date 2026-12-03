@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
 import '@mdi/font/css/materialdesignicons.css'
-import LabelDisplay from './LabelDisplay.vue'
+import Label from './Label.vue'
 
 export type TextFieldVariant = 'default' | 'typeAhead' | 'search'
 export type TextFieldState = 'default' | 'focused' | 'error' | 'disabled' | 'success'
@@ -135,7 +135,7 @@ function onKeydown(event: KeyboardEvent) {
 
 <template>
   <div class="wf-field">
-    <LabelDisplay
+    <Label
       v-if="showLabel"
       :for-id="inputId"
       :label="label"

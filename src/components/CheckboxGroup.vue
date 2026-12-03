@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue'
 import Checkbox from './Checkbox.vue'
-import LabelDisplay from './LabelDisplay.vue'
+import Label from './Label.vue'
 
 export type CheckboxGroupOption = {
   label: string
@@ -77,7 +77,7 @@ function toggle(value: string, next: boolean) {
     :aria-label="showLabel ? undefined : required ? `${label}, required` : label"
   >
     <span v-if="required" :id="requiredId" class="wf-checkbox-group__required">required</span>
-    <LabelDisplay
+    <Label
       v-if="showLabel"
       :id="labelId"
       :label="label"

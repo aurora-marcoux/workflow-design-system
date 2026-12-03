@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import '@mdi/font/css/materialdesignicons.css'
-import LabelDisplay from './LabelDisplay.vue'
+import Label from './Label.vue'
 
 export type DropdownState = 'default' | 'opened' | 'disabled'
 
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="wf-dropdown">
-    <LabelDisplay
+    <Label
       v-if="showLabel"
       :id="labelId"
       :for-id="buttonId"

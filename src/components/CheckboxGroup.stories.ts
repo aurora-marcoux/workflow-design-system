@@ -3,7 +3,7 @@ import { expect, fn } from 'storybook/test'
 
 import CheckboxGroup from './CheckboxGroup.vue'
 
-const labelDisplay = { category: 'labelDisplay' }
+const labelControls = { category: 'label' }
 
 const meta = preview.meta({
   component: CheckboxGroup,
@@ -37,29 +37,29 @@ const meta = preview.meta({
     showLabel: {
       control: 'boolean',
       description: 'Shows the label above the checkboxes.',
-      table: labelDisplay,
+      table: labelControls,
     },
     label: {
       control: 'text',
       description: 'The heading for the group. Shown when showLabel is on.',
       if: { arg: 'showLabel', truthy: true },
-      table: labelDisplay,
+      table: labelControls,
     },
     required: {
       control: 'boolean',
       description: 'Draws the required asterisk.',
-      table: labelDisplay,
+      table: labelControls,
     },
     support: {
       control: 'boolean',
       description: 'Shows the support line under the label.',
-      table: labelDisplay,
+      table: labelControls,
     },
     supportLabel: {
       control: 'text',
       description: 'Copy for the support line. Shown when support is on.',
       if: { arg: 'support', truthy: true },
-      table: labelDisplay,
+      table: labelControls,
     },
     options: {
       control: 'object',
