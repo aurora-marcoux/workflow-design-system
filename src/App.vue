@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { provide, ref } from 'vue'
+import { computed, provide, ref } from 'vue'
 import { activeBrandKey } from './brand'
 import Button from './components/Button.vue'
 import Card from './components/Card.vue'
@@ -21,6 +21,14 @@ import { brands, defaultBrand, type BrandId } from './modes'
 
 const brand = ref<BrandId>(defaultBrand)
 provide(activeBrandKey, brand)
+const brandOptions = brands.map((item) => item.label)
+const brandLabel = computed({
+  get: () => brands.find((item) => item.id === brand.value)?.label ?? '',
+  set: (label: string) => {
+    const match = brands.find((item) => item.label === label)
+    if (match) brand.value = match.id
+  },
+})
 const amount = ref('')
 const rate = ref('')
 const quantity = ref(0)
@@ -49,12 +57,13 @@ const tab = ref(0)
         The brand menu switches the same modes the Storybook toolbar uses.
         Open Storybook for the full catalog.
       </p>
-      <label class="app__brand">
-        <span class="wf-body-sm wf-bold">Brand</span>
-        <select v-model="brand">
-          <option v-for="item in brands" :key="item.id" :value="item.id">{{ item.label }}</option>
-        </select>
-      </label>
+      <Dropdown
+        v-model:value="brandLabel"
+        class="app__brand"
+        label="Brand"
+        :options="brandOptions"
+        :required="false"
+      />
     </header>
     <section class="app__panel">
       <Button>Continue</Button>
@@ -153,18 +162,7 @@ const tab = ref(0)
   max-width: 720px;
 }
 .app__brand {
-  align-items: center;
-  display: flex;
-  gap: var(--space-12);
   margin-top: var(--space-8);
-}
-.app__brand select {
-  background: var(--color-surface-primary);
-  border: 1px solid var(--color-border-primary);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-body-primary);
-  font: inherit;
-  padding: var(--space-8) var(--space-12);
 }
 .app__panel {
   display: flex;

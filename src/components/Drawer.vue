@@ -151,6 +151,7 @@ onBeforeUnmount(() => {
   bottom: 0;
   left: 50%;
   padding: 0 var(--space-24) var(--space-24);
+  top: 0;
   transform: translateX(-50%);
 }
 
@@ -159,6 +160,7 @@ onBeforeUnmount(() => {
 }
 
 .wf-drawer[data-variant='desktop'] {
+  bottom: 0;
   padding: var(--space-24);
   right: 0;
   top: 0;
@@ -240,7 +242,10 @@ onBeforeUnmount(() => {
 }
 
 .wf-drawer__body {
+  flex: 1 1 auto;
   max-width: 100%;
+  min-height: 0;
+  overflow: auto;
   width: 432px;
 }
 

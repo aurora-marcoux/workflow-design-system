@@ -49,6 +49,7 @@ export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const dialog = canvas.getByRole('dialog', { name: 'Drawer Title' })
     await expect(dialog).toBeVisible()
+    await expect(Math.round(dialog.getBoundingClientRect().height)).toBe(window.innerHeight)
     const marker = canvas.getByText('Replace me')
     await expect(marker).toBeVisible()
     await expect(marker).toHaveStyle({ backgroundColor: 'rgb(255, 212, 250)' })
